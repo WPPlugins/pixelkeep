@@ -1,0 +1,507 @@
+/* PixelKeep admin styles. Everything is scoped to .pixelkeep-app. */
+
+.pixelkeep-app {
+	--pf-surface: #fff;
+	--pf-subtle: #f6f7f7;
+	--pf-border: #dcdcde;
+	--pf-text: #1d2327;
+	--pf-muted: #50575e;
+	--pf-accent: var(--wp-admin-theme-color, #2271b1);
+	--pf-accent-tint: #e9f1f8;
+	--pf-radius: 8px;
+	color: var(--pf-text);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* WordPress buttons set their own display, which would otherwise override the hidden attribute. */
+.pixelkeep-app [hidden] {
+	display: none !important;
+}
+
+.pixelkeep-app h1 {
+	margin-bottom: 16px;
+}
+
+.pixelkeep-app .pixelkeep-card h2 {
+	margin: 0 0 12px;
+	font-size: 15px;
+}
+
+.pixelkeep-app h3 {
+	margin: 24px 0 4px;
+	font-size: 14px;
+}
+
+.pixelkeep-app :focus-visible {
+	outline: 2px solid var(--pf-accent);
+	outline-offset: 2px;
+}
+
+.pixelkeep-card {
+	background: var(--pf-surface);
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	box-sizing: border-box;
+	margin: 0 0 16px;
+	min-width: 0;
+	padding: 16px 20px;
+}
+
+.pixelkeep-card[hidden] {
+	display: none;
+}
+
+.pixelkeep-banner {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.pixelkeep-banner p {
+	margin: 0;
+}
+
+.pixelkeep-muted {
+	color: var(--pf-muted);
+}
+
+.pixelkeep-tiles {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	margin-bottom: 16px;
+}
+
+.pixelkeep-tile {
+	background: var(--pf-surface);
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	padding: 14px 16px;
+}
+
+.pixelkeep-tile__label {
+	color: var(--pf-muted);
+	font-size: 13px;
+	margin-bottom: 4px;
+}
+
+.pixelkeep-tile__value {
+	font-size: 24px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.pixelkeep-tile__value--empty {
+	color: var(--pf-muted);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 29px;
+}
+
+.pixelkeep-columns {
+	align-items: start;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.pixelkeep-tools {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.pixelkeep-tools .pixelkeep-card {
+	margin: 0;
+}
+
+.pixelkeep-tools + .pixelkeep-card,
+.pixelkeep-tools + .pixelkeep-tools {
+	margin-top: 16px;
+}
+
+.pixelkeep-table-scroll {
+	overflow-x: auto;
+}
+
+.pixelkeep-count-tables {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	margin-bottom: 12px;
+}
+
+.pixelkeep-checklist,
+.pixelkeep-plain-list {
+	margin: 0;
+}
+
+.pixelkeep-checklist__item {
+	align-items: flex-start;
+	display: flex;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.pixelkeep-checklist__item .dashicons {
+	flex: none;
+}
+
+.pixelkeep-checklist__item--pass .dashicons {
+	color: var(--pf-accent);
+}
+
+.pixelkeep-checklist__item--warn .dashicons {
+	color: var(--pf-text);
+}
+
+.pixelkeep-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.pixelkeep-progress {
+	-webkit-appearance: none;
+	appearance: none;
+	background: var(--pf-subtle);
+	border: 1px solid var(--pf-border);
+	border-radius: 4px;
+	display: block;
+	height: 12px;
+	overflow: hidden;
+	width: 100%;
+}
+
+.pixelkeep-progress::-webkit-progress-bar {
+	background: var(--pf-subtle);
+}
+
+.pixelkeep-progress::-webkit-progress-value {
+	background: var(--pf-accent);
+}
+
+.pixelkeep-progress::-moz-progress-bar {
+	background: var(--pf-accent);
+}
+
+.pixelkeep-stats-row {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+	margin: 12px 0;
+}
+
+.pixelkeep-stats-row dt {
+	color: var(--pf-muted);
+	font-size: 13px;
+}
+
+.pixelkeep-stats-row dd {
+	font-size: 20px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	margin: 0;
+}
+
+.pixelkeep-pill {
+	background: var(--pf-subtle);
+	border: 1px solid var(--pf-border);
+	border-radius: 999px;
+	color: var(--pf-text);
+	display: inline-block;
+	font-size: 12px;
+	line-height: 1.6;
+	padding: 0 8px;
+	white-space: nowrap;
+}
+
+.pixelkeep-pill--optimized {
+	background: var(--pf-accent-tint);
+	border-color: var(--pf-accent);
+}
+
+.pixelkeep-pill--failed {
+	background: var(--pf-text);
+	border-color: var(--pf-text);
+	color: #fff;
+}
+
+.pixelkeep-presets {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.pixelkeep-preset {
+	align-items: flex-start;
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	cursor: pointer;
+	display: flex;
+	gap: 8px;
+	padding: 12px;
+}
+
+.pixelkeep-preset:has(input:checked) {
+	background: var(--pf-accent-tint);
+	border-color: var(--pf-accent);
+}
+
+.pixelkeep-preset input {
+	flex: none;
+	margin-top: 2px;
+}
+
+.pixelkeep-preset strong,
+.pixelkeep-preset .pixelkeep-muted {
+	display: block;
+}
+
+.pixelkeep-advanced summary {
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.pixelkeep-dialog {
+	background: var(--pf-surface);
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	box-sizing: border-box;
+	color: var(--pf-text);
+	max-width: min(560px, calc(100vw - 32px));
+	padding: 20px 24px;
+	width: 100%;
+}
+
+.pixelkeep-dialog--wide {
+	max-width: min(920px, calc(100vw - 32px));
+}
+
+.pixelkeep-dialog::backdrop {
+	background: rgba(29, 35, 39, 0.6);
+}
+
+.pixelkeep-dialog h2 {
+	font-size: 18px;
+	margin: 0 0 12px;
+}
+
+.pixelkeep-definition {
+	display: grid;
+	gap: 8px 16px;
+	grid-template-columns: max-content minmax(0, 1fr);
+	margin: 0 0 16px;
+}
+
+.pixelkeep-definition dt {
+	color: var(--pf-muted);
+}
+
+.pixelkeep-definition dd {
+	margin: 0;
+}
+
+.pixelkeep-compare {
+	aspect-ratio: var(--pf-compare-ratio, 16 / 9);
+	background: var(--pf-subtle);
+	border: 1px solid var(--pf-border);
+	border-radius: 4px;
+	margin-bottom: 8px;
+	max-height: 50vh;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+
+.pixelkeep-compare img {
+	height: 100%;
+	inset: 0;
+	object-fit: contain;
+	position: absolute;
+	width: 100%;
+}
+
+.pixelkeep-compare__before {
+	clip-path: inset(0 calc(100% - var(--pf-compare-position, 50%)) 0 0);
+}
+
+.pixelkeep-compare__divider {
+	background: var(--pf-accent);
+	bottom: 0;
+	left: var(--pf-compare-position, 50%);
+	position: absolute;
+	top: 0;
+	width: 2px;
+}
+
+.pixelkeep-compare__label {
+	background: var(--pf-text);
+	border-radius: 3px;
+	color: #fff;
+	font-size: 12px;
+	padding: 1px 6px;
+	position: absolute;
+	top: 8px;
+}
+
+.pixelkeep-compare__label--before {
+	left: 8px;
+}
+
+.pixelkeep-compare__label--after {
+	right: 8px;
+}
+
+.pixelkeep-compare-range {
+	display: block;
+	margin-bottom: 16px;
+	width: 100%;
+}
+
+.pixelkeep-app .wp-list-table .column-status {
+	width: 112px;
+}
+
+.pixelkeep-app .wp-list-table .column-format,
+.pixelkeep-app .wp-list-table .column-quality {
+	width: 56px;
+}
+
+.pixelkeep-fields {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.pixelkeep-fields[disabled] {
+	opacity: 0.55;
+}
+
+.pixelkeep-chart {
+	overflow-x: auto;
+	position: relative;
+}
+
+.pixelkeep-chart svg {
+	display: block;
+	height: auto;
+	min-width: 560px;
+	width: 100%;
+}
+
+.pixelkeep-chart__grid {
+	stroke: var(--pf-border);
+	stroke-width: 1;
+}
+
+.pixelkeep-chart__axis {
+	fill: var(--pf-muted);
+	font-size: 12px;
+}
+
+.pixelkeep-chart__bar {
+	fill: var(--pf-accent);
+}
+
+.pixelkeep-chart__hit {
+	fill: transparent;
+}
+
+.is-active .pixelkeep-chart__hit {
+	fill: var(--pf-subtle);
+}
+
+.pixelkeep-chart__tip {
+	background: var(--pf-text);
+	border-radius: 4px;
+	color: #fff;
+	font-size: 12px;
+	padding: 3px 8px;
+	pointer-events: none;
+	position: absolute;
+	top: 0;
+	white-space: nowrap;
+}
+
+.pixelkeep-chart-table {
+	margin-top: 8px;
+}
+
+.pixelkeep-chart-table summary {
+	cursor: pointer;
+}
+
+.pixelkeep-snippet {
+	background: var(--pf-subtle);
+	border: 1px solid var(--pf-border);
+	border-radius: 4px;
+	font-size: 12px;
+	margin: 8px 0;
+	overflow-x: auto;
+	padding: 10px 12px;
+	white-space: pre;
+}
+
+.pixelkeep-field {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.wp-list-table .column-pixelkeep_status {
+	width: 100px;
+}
+
+.wp-list-table .column-pixelkeep_original,
+.wp-list-table .column-pixelkeep_formats {
+	width: 52px;
+}
+
+.wp-list-table .column-pixelkeep_optimized {
+	width: 60px;
+}
+
+.wp-list-table .column-pixelkeep_saved {
+	width: 40px;
+}
+
+@media (max-width: 960px) {
+	.pixelkeep-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/*
+ * The Media Library table has a fixed layout, so every added column narrows the file name column.
+ * Below this width that column would break its text letter by letter and make rows very tall.
+ * The hidden values are still in the Details view.
+ */
+@media (min-width: 783px) and (max-width: 1200px) {
+	.wp-list-table .column-pixelkeep_original,
+	.wp-list-table .column-pixelkeep_formats {
+		display: none;
+	}
+}
+
+@media (min-width: 783px) and (max-width: 960px) {
+	.wp-list-table .column-pixelkeep_optimized {
+		display: none;
+	}
+}
+
+@media (max-width: 782px) {
+	.wp-list-table .column-pixelkeep_status,
+	.wp-list-table .column-pixelkeep_original,
+	.wp-list-table .column-pixelkeep_optimized,
+	.wp-list-table .column-pixelkeep_saved,
+	.wp-list-table .column-pixelkeep_formats {
+		width: auto;
+	}
+}

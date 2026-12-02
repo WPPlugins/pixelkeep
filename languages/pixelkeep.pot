@@ -1,0 +1,1648 @@
+# Copyright (C) 2026 PixelKeep
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PixelKeep 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pixelkeep\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-25T05:26:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: pixelkeep\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: pixelkeep.php
+#: src/Admin/MediaLibrary.php:256
+#: src/Admin/Menu.php:91
+#: src/Admin/Menu.php:92
+#: src/Admin/Menu.php:108
+#: src/Admin/Menu.php:109
+#: src/Health/SiteHealth.php:150
+msgid "PixelKeep"
+msgstr ""
+
+#. Description of the plugin
+#: pixelkeep.php
+msgid "Self-hosted image optimization with Imagick or GD. WebP and AVIF, backups and restore. No external APIs."
+msgstr ""
+
+#. translators: 1: Required PHP version, 2: Current PHP version.
+#: pixelkeep.php:59
+#, php-format
+msgid "PixelKeep requires PHP %1$s or newer. This site runs PHP %2$s."
+msgstr ""
+
+#. translators: 1: Required WordPress version, 2: Current WordPress version.
+#: pixelkeep.php:65
+#, php-format
+msgid "PixelKeep requires WordPress %1$s or newer. This site runs WordPress %2$s."
+msgstr ""
+
+#: pixelkeep.php:69
+msgid "PixelKeep is missing its bundled libraries. Reinstall the plugin from a release package."
+msgstr ""
+
+#: src/Admin/ActivityChart.php:35
+msgid "No space was saved in the last 30 days."
+msgstr ""
+
+#. translators: %s: Size.
+#: src/Admin/ActivityChart.php:53
+#, php-format
+msgid "Bar chart of space saved per day over the last 30 days, %s in total. The table below has the same numbers."
+msgstr ""
+
+#. translators: 1: Date, 2: Size, 3: Number of images.
+#: src/Admin/ActivityChart.php:73
+#, php-format
+msgid "%1$s: %2$s saved on %3$d image"
+msgid_plural "%1$s: %2$s saved on %3$d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ActivityChart.php:95
+msgid "Show as table"
+msgstr ""
+
+#: src/Admin/ActivityChart.php:98
+#: src/Admin/HistoryTable.php:57
+#: src/Admin/Pages/OverviewPage.php:176
+#: src/Admin/Pages/ToolsPage.php:162
+#: admin/js/admin.js:754
+msgid "Date"
+msgstr ""
+
+#: src/Admin/ActivityChart.php:98
+#: src/Admin/Pages/OverviewPage.php:76
+msgid "Space saved"
+msgstr ""
+
+#: src/Admin/ActivityChart.php:98
+#: src/Admin/Pages/BulkPage.php:125
+#: src/Admin/Pages/BulkPage.php:166
+#: src/Admin/Pages/BulkPage.php:174
+#: src/Admin/Pages/ConversionPage.php:102
+msgid "Images"
+msgstr ""
+
+#: src/Admin/ActivityChart.php:109
+msgid "Each image counts on the day it was last processed, in UTC."
+msgstr ""
+
+#: src/Admin/Format.php:51
+#: src/Admin/MediaLibrary.php:68
+#: src/Admin/MediaLibrary.php:150
+#: src/Admin/Pages/OverviewPage.php:74
+#: admin/js/admin.js:702
+msgid "Optimized"
+msgstr ""
+
+#: src/Admin/Format.php:52
+msgid "Already optimal"
+msgstr ""
+
+#: src/Admin/Format.php:53
+#: src/Admin/Pages/OverviewPage.php:75
+msgid "Pending"
+msgstr ""
+
+#: src/Admin/Format.php:54
+#: src/Admin/ProgressCard.php:31
+msgid "Skipped"
+msgstr ""
+
+#: src/Admin/Format.php:55
+#: src/Admin/MediaLibrary.php:152
+#: src/Admin/ProgressCard.php:32
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Format.php:56
+msgid "Restored"
+msgstr ""
+
+#: src/Admin/Format.php:57
+#: src/Admin/MediaLibrary.php:151
+#: src/Admin/Pages/BulkPage.php:155
+msgid "Not optimized"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:48
+#: src/Admin/Pages/OverviewPage.php:172
+#: src/Admin/Pages/ToolsPage.php:164
+msgid "Image"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:49
+#: admin/js/admin.js:746
+msgid "Size"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:50
+#: src/Admin/Pages/BulkPage.php:166
+#: src/Admin/Pages/OverviewPage.php:241
+#: admin/js/admin.js:747
+msgid "Format"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:51
+#: src/Admin/Pages/OverviewPage.php:173
+#: admin/js/admin.js:749
+msgid "Before"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:52
+#: src/Admin/Pages/OverviewPage.php:174
+#: admin/js/admin.js:750
+msgid "After"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:53
+#: src/Admin/MediaLibrary.php:69
+#: src/Admin/Pages/OverviewPage.php:175
+#: admin/js/admin.js:751
+msgid "Saved"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:54
+#: admin/js/admin.js:752
+msgid "Method"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:55
+#: src/Admin/Pages/SettingsPage.php:149
+#: admin/js/admin.js:753
+msgid "Quality"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:56
+#: src/Admin/Pages/BulkPage.php:174
+msgid "Status"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:88
+msgid "No records match this search or filter."
+msgstr ""
+
+#: src/Admin/HistoryTable.php:91
+#: src/Admin/Pages/OverviewPage.php:164
+msgid "Nothing has been processed yet."
+msgstr ""
+
+#. translators: %d: Attachment ID.
+#: src/Admin/HistoryTable.php:140
+#, php-format
+msgid "Attachment #%d"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:157
+msgid "All statuses"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:165
+msgid "All formats"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:174
+msgid "Filter by status"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:180
+msgid "Filter by format"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:186
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/HistoryTable.php:187
+msgid "Export CSV"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:66
+msgid "Optimization"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:67
+#: admin/js/admin.js:699
+msgid "Original"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:70
+#: src/Admin/Pages/ConversionPage.php:75
+msgid "Formats"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:124
+msgid "Re-optimize"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:126
+msgid "Optimize"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:128
+#: src/Admin/MediaLibrary.php:263
+msgid "Details"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:130
+#: src/Admin/Pages/BulkPage.php:116
+msgid "Restore"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:149
+msgid "All optimization states"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:153
+msgid "Has WebP"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:154
+msgid "Has AVIF"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:157
+msgid "Filter by optimization state"
+msgstr ""
+
+#. translators: 1: Size before, 2: Size after, 3: Percentage saved.
+#: src/Admin/MediaLibrary.php:249
+#, php-format
+msgid "%1$s → %2$s (%3$s saved)"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:276
+msgid "Optimize with PixelKeep"
+msgstr ""
+
+#: src/Admin/MediaLibrary.php:277
+msgid "Restore originals with PixelKeep"
+msgstr ""
+
+#. translators: %d: Number of images.
+#: src/Admin/MediaLibrary.php:332
+#, php-format
+msgid "PixelKeep queued %d image. It will be processed in the background."
+msgid_plural "PixelKeep queued %d images. They will be processed in the background."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Menu.php:118
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/Menu.php:119
+#: src/Admin/Pages/BulkPage.php:52
+msgid "Bulk Optimization"
+msgstr ""
+
+#: src/Admin/Menu.php:120
+#: src/Admin/Pages/HistoryPage.php:37
+msgid "History"
+msgstr ""
+
+#: src/Admin/Menu.php:121
+#: src/Admin/Pages/ConversionPage.php:63
+msgid "Format Conversion"
+msgstr ""
+
+#: src/Admin/Menu.php:122
+#: src/Admin/Pages/SettingsPage.php:92
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Menu.php:123
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/Notices.php:57
+msgid "PixelKeep cannot optimize images on this server."
+msgstr ""
+
+#: src/Admin/Notices.php:58
+msgid "Neither Imagick nor GD is working in PHP, so no image will be changed. Ask your host to enable one of them, then recheck under PixelKeep → Tools."
+msgstr ""
+
+#: src/Admin/Notices.php:65
+msgid "Backups can be opened from the web."
+msgstr ""
+
+#: src/Admin/Notices.php:66
+msgid "They sit in a folder with a random name, but a server rule should block them. This notice goes away once they are blocked; PixelKeep → Tools → Recheck capabilities tests again."
+msgstr ""
+
+#: src/Admin/Notices.php:71
+msgid "Add this rule to your Nginx site configuration:"
+msgstr ""
+
+#: src/Admin/Notices.php:74
+#: src/Health/SiteHealth.php:100
+msgid "Allow .htaccess files in the uploads folder, or block the pixelkeep-backups folder in your server configuration."
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:55
+msgid "Library"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:57
+msgid "Not scanned yet. Scanning only counts images and changes nothing."
+msgstr ""
+
+#. translators: %s: Date and time.
+#: src/Admin/Pages/BulkPage.php:64
+#, php-format
+msgid "Last scanned %s"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:73
+#: src/Admin/Pages/OverviewPage.php:67
+#: src/Admin/Pages/ToolsPage.php:52
+#: src/Admin/Pages/ToolsPage.php:69
+msgid "Scan library"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:75
+msgid "Optimize pending images"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:83
+msgid "Failed images"
+msgstr ""
+
+#. translators: %s: Number of images.
+#: src/Admin/Pages/BulkPage.php:89
+#, php-format
+msgid "%s image failed."
+msgid_plural "%s images failed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Pages/BulkPage.php:95
+msgid "Retry failed"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:99
+msgid "Restored images"
+msgstr ""
+
+#. translators: %s: Number of images.
+#: src/Admin/Pages/BulkPage.php:105
+#, php-format
+msgid "%s image was restored and stays as it is until you optimize it again."
+msgid_plural "%s images were restored and stay as they are until you optimize them again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Pages/BulkPage.php:111
+msgid "Optimize restored images"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:117
+msgid "Put every original back and regenerate its sizes with WordPress defaults. Restored images are not optimized again unless you ask."
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:118
+msgid "Restore all originals"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:123
+msgid "Start optimizing?"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:127
+#: src/Admin/Pages/ConversionPage.php:104
+msgid "Estimated savings"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:128
+#: src/Admin/Pages/ConversionPage.php:105
+#: admin/js/admin.js:334
+msgid "Measuring a sample…"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:129
+msgid "Backups"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:132
+msgid "On. Originals are kept and can be restored."
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:134
+msgid "Off. Originals cannot be restored after this."
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:139
+#: src/Admin/Pages/ConversionPage.php:108
+msgid "Start"
+msgstr ""
+
+#: src/Admin/Pages/BulkPage.php:140
+#: src/Admin/Pages/ConversionPage.php:109
+msgid "Not now"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:67
+#: src/Admin/Pages/OverviewPage.php:73
+#: src/Health/SiteHealth.php:169
+msgid "Images in library"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:68
+#: src/Admin/Pages/OverviewPage.php:78
+msgid "With WebP"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:69
+#: src/Admin/Pages/OverviewPage.php:79
+msgid "With AVIF"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:70
+msgid "Waiting"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:70
+msgid "Formats off"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:82
+msgid "Change formats in Settings"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:84
+msgid "Convert images"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:87
+msgid "Turn on WebP or AVIF in Settings to convert your images."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:89
+msgid "A copy is only kept if it is smaller than the file it stands in for. Your originals are never changed here. Restored and skipped images are left out."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:95
+#: src/Admin/Pages/SettingsPage.php:430
+msgid "Delivery"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:100
+msgid "Start converting?"
+msgstr ""
+
+#. translators: %s: Image format.
+#: src/Admin/Pages/ConversionPage.php:143
+#, php-format
+msgid "%s: unavailable. Neither image engine passed an encoding test on this server."
+msgstr ""
+
+#. translators: %s: Image format.
+#: src/Admin/Pages/ConversionPage.php:146
+#, php-format
+msgid "%s: on. New uploads get a copy automatically."
+msgstr ""
+
+#. translators: %s: Image format.
+#: src/Admin/Pages/ConversionPage.php:149
+#, php-format
+msgid "%s: off. This server can create it."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:167
+msgid "Off. Copies are created but not served."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:173
+msgid "Standing down."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:173
+msgid "Performance Lab's Modern Image Formats is active and also rewrites images. Deactivate one of them."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:177
+msgid "Picture elements, on the whole page. Media Library images get WebP and AVIF sources wherever they appear, including in themes and page builders, and browsers that support neither load the original. No server changes needed. CSS background images are not changed."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:179
+msgid "Picture elements. Images in post content and featured images get WebP and AVIF sources, and browsers that support neither load the original. No server changes needed. Images printed some other way, such as by a theme or page builder, are not changed; turn on Whole page in Settings to include them."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:186
+msgid "Server rules are in the uploads .htaccess file. They are removed when you change this setting or deactivate the plugin."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:188
+msgid "The rules could not be written."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:188
+msgid "Make the .htaccess file in the uploads folder writable, then save the settings again."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:191
+msgid "This server does not read .htaccess files, so PixelKeep cannot apply the rules itself. If it runs Nginx, add this to its configuration and reload it:"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:195
+msgid "If a CDN or page cache is in front of this site:"
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:195
+msgid "it must vary its cache on the Accept header, or it may serve WebP or AVIF to browsers that cannot show them. Cloudflare only does this on some plans. If yours cannot, use picture elements instead."
+msgstr ""
+
+#: src/Admin/Pages/ConversionPage.php:196
+msgid "Test server rules"
+msgstr ""
+
+#: src/Admin/Pages/HistoryPage.php:40
+msgid "Search history"
+msgstr ""
+
+#: src/Admin/Pages/NetworkSettingsPage.php:58
+#: src/Api/Controller.php:61
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/Pages/NetworkSettingsPage.php:85
+msgid "PixelKeep Network Defaults"
+msgstr ""
+
+#: src/Admin/Pages/NetworkSettingsPage.php:88
+msgid "Network defaults saved."
+msgstr ""
+
+#: src/Admin/Pages/NetworkSettingsPage.php:90
+msgid "Every site uses these settings unless its own Settings page says otherwise."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:59
+msgid "PixelKeep Overview"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:64
+#: src/Admin/Pages/OverviewPage.php:151
+msgid "Not scanned yet"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:65
+msgid "Scan the Media Library to see what can be optimized. Scanning only counts images and changes nothing."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:77
+msgid "Average saved"
+msgstr ""
+
+#. translators: %s: Number of pending images.
+#: src/Admin/Pages/OverviewPage.php:90
+#, php-format
+msgid "Optimize %s pending image"
+msgid_plural "Optimize %s pending images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of restored images.
+#: src/Admin/Pages/OverviewPage.php:106
+#, php-format
+msgid "Review %s restored image"
+msgid_plural "Review %s restored images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Pages/OverviewPage.php:116
+msgid "Space saved, last 30 days"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:122
+msgid "Recently processed"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:127
+#: src/Admin/Pages/SettingsPage.php:496
+msgid "Image engine"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:131
+msgid "Compatibility checklist"
+msgstr ""
+
+#. translators: %s: Engine name.
+#: src/Admin/Pages/OverviewPage.php:228
+#, php-format
+msgid "Active engine: %s"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:234
+msgid "No engine is available. Images will not be changed."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:250
+#: src/Admin/Pages/OverviewPage.php:251
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:250
+#: src/Admin/Pages/OverviewPage.php:251
+msgid "No"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:274
+msgid "An image engine passed its encoding test."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:274
+msgid "No image engine passed its encoding test."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:278
+msgid "The uploads folder is writable."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:278
+msgid "The uploads folder is not writable."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:282
+msgid "Backups can be opened from the web. See the notice above."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:282
+msgid "Backups are blocked from the web."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:286
+msgid "WP-Cron is off. Background work needs a system cron calling wp-cron.php."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:286
+msgid "WP-Cron is on, so background work can resume by itself."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:290
+msgid "The PHP exif extension is available."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:290
+msgid "The PHP exif extension is missing, so WordPress cannot rotate photos at upload."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:294
+msgid "PHP has no memory limit."
+msgstr ""
+
+#. translators: %d: Megapixels.
+#: src/Admin/Pages/OverviewPage.php:296
+#, php-format
+msgid "PHP memory allows images up to about %d megapixels."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:308
+msgid "Passed:"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:308
+msgid "Needs attention:"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:75
+msgid "PixelKeep Settings"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:83
+msgid "This site"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:86
+msgid "Use settings for this site instead of the network defaults"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:113
+#: src/Admin/Pages/SettingsPage.php:115
+msgid "Compression preset"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:117
+msgid "Lossless"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:117
+msgid "Removes metadata and recompresses PNG. JPEG pixels stay untouched."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:118
+msgid "Balanced"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:118
+msgid "JPEG 82, WebP 80. No visible change for most photos."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:119
+msgid "Maximum savings"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:119
+msgid "JPEG 70, WebP 66. Smallest files; fine detail may soften."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:120
+msgid "Custom"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:120
+msgid "Use the values under Advanced settings."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:126
+msgid "General"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:129
+msgid "Optimize new uploads"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:129
+msgid "Uploads are queued and processed in the background, never during the upload."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:136
+msgid "Modern formats"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:147
+msgid "Advanced settings"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:152
+msgid "JPEG quality"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:153
+msgid "Lossless JPEG"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:153
+msgid "Only remove metadata, leaving the compressed pixels untouched."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:154
+msgid "WebP quality"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:155
+msgid "Lossless WebP"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:155
+msgid "Applies to WebP copies and to uploaded WebP files. Lossless suits graphics; for photos it is often larger than the JPEG, and then no copy is kept."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:156
+msgid "AVIF quality"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:158
+msgid "Minimum savings (%)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:158
+msgid "A new file is only kept if it is at least this much smaller."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:159
+msgid "Exclude GIF"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:159
+msgid "Leave all GIF images alone."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:163
+msgid "Metadata"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:166
+msgid "Strip metadata"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:166
+msgid "GPS location is always removed, even with this off."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:167
+msgid "Keep copyright and author"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:168
+msgid "Keep color profile"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:168
+msgid "Wide-gamut profiles that cannot be converted to sRGB are always kept so colors stay correct."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:172
+msgid "Resize"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:175
+msgid "Shrink large images"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:175
+msgid "Never upscales. Keeps the aspect ratio. Sizes larger than the new maximum are removed."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:176
+msgid "Maximum width (px)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:177
+msgid "Maximum height (px)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:181
+msgid "Processing"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:186
+msgid "Batch size"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:186
+msgid "Images each background run claims at once."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:187
+msgid "Concurrent runs"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:187
+msgid "Raise only if your server has spare CPU."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:188
+msgid "Maximum file size (MB)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:189
+msgid "Timeout per image (seconds)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:193
+msgid "Data"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:196
+msgid "Delete backups after (days)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:196
+msgid "0 keeps backups forever."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:197
+msgid "Debug log"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:197
+msgid "Records technical details for troubleshooting."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:198
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:198
+msgid "Removes tables and settings when the plugin is deleted. Images and backup files are left in place."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:213
+msgid "Turn off backups?"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:214
+msgid "Images optimized from now on cannot be restored. Their originals are replaced for good. Existing backups stay in place."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:216
+msgid "Keep backups on"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:217
+msgid "Turn off backups"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:236
+msgid "Use local programs"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:242
+msgid "Unavailable: PHP is not allowed to start programs on this server (proc_open is disabled)."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:244
+msgid "Unavailable: none of pngquant, oxipng, jpegoptim, cwebp or avifenc was found on this server."
+msgstr ""
+
+#. translators: %s: List of programs.
+#: src/Admin/Pages/SettingsPage.php:249
+#, php-format
+msgid "Often gives smaller files. Runs on your server only. Found: %s"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:259
+msgid "Lossy PNG"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:265
+msgid "Reduces PNG colors with pngquant, keeping transparency. Needs local programs turned on. Much smaller files, but no longer pixel-identical."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:267
+msgid "Unavailable: this needs pngquant on this server. PNG stays lossless."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:274
+msgid "Lossy PNG quality"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:362
+msgid "Back up originals"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:366
+msgid "Keeps a copy of each original so it can be restored exactly."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:368
+msgid "Backups can currently be opened from the web. See the notice at the top of this page."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:374
+msgid "I understand that turning off backups means optimized images cannot be restored."
+msgstr ""
+
+#. translators: %s: Image format.
+#: src/Admin/Pages/SettingsPage.php:401
+#, php-format
+msgid "Create %s copies"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:410
+msgid "Created in the background beside each file. Your originals are not changed."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:412
+msgid "Unavailable: neither image engine passed an encoding test for this format on this server."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:433
+msgid "Picture elements (recommended)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:434
+msgid "Server rules"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:435
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:437
+msgid "Picture elements need no server changes and work behind any cache. Server rules work at the server instead; see Format Conversion."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:441
+msgid "Whole page"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:444
+msgid "With picture elements, also handle images that themes, page builders and templates print outside post content. Off: only post content and featured images."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:461
+msgid "Smart quality"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:467
+msgid "Finds the lowest quality per image that still looks like the original, up to the quality set above. Uses more CPU."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:469
+msgid "Unavailable: this needs Imagick with an image comparison metric. Fixed quality is used instead."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:476
+msgid "Similarity target"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:479
+msgid "1 means identical. Higher values keep more quality."
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:499
+msgid "Automatic"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:501
+msgid "Imagick (failed its encoding test on this server)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:504
+msgid "GD (failed its encoding test on this server)"
+msgstr ""
+
+#: src/Admin/Pages/SettingsPage.php:507
+msgid "Automatic prefers Imagick. GD cannot process animation or convert colors to sRGB."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:47
+msgid "PixelKeep Tools"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:56
+msgid "Not scanned yet."
+msgstr ""
+
+#. translators: 1: Number of images, 2: Number pending.
+#: src/Admin/Pages/ToolsPage.php:61
+#, php-format
+msgid "%1$s images found, %2$s pending."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:73
+msgid "Server capabilities"
+msgstr ""
+
+#. translators: %s: Version or "not available".
+#: src/Admin/Pages/ToolsPage.php:80
+#, php-format
+msgid "Imagick: %s"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:81
+#: src/Admin/Pages/ToolsPage.php:92
+msgid "not available"
+msgstr ""
+
+#. translators: %s: Version or "not available".
+#: src/Admin/Pages/ToolsPage.php:91
+#, php-format
+msgid "GD: %s"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:100
+msgid "Color management: converts wide-gamut images to sRGB"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:100
+msgid "Color management: not available, so wide-gamut images keep their profile"
+msgstr ""
+
+#. translators: %s: List of programs, or "none".
+#: src/Admin/Pages/ToolsPage.php:110
+#, php-format
+msgid "Local binaries found: %s"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:111
+msgid "none"
+msgstr ""
+
+#. translators: %s: Date and time.
+#: src/Admin/Pages/ToolsPage.php:122
+#, php-format
+msgid "Last checked %s"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:128
+msgid "Recheck capabilities"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:134
+msgid "Rebuild records from files"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:135
+msgid "Rereads sizes from the files on disk and reconnects backups, if the records and files have drifted apart. No image is changed."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:136
+msgid "Rebuild records"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:140
+msgid "Verify backup checksums"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:141
+msgid "Checks that each backup still matches the checksum taken when it was made. Changes nothing."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:142
+msgid "Verify backups"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:146
+#: src/Admin/Pages/ToolsPage.php:148
+msgid "Find orphaned backups"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:147
+msgid "Lists backup files that no image refers to, such as those of replaced files. Nothing is deleted until you confirm, and no Media Library file can be."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:154
+msgid "Log"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:156
+msgid "The log is empty."
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:163
+msgid "Level"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:165
+msgid "Event"
+msgstr ""
+
+#: src/Admin/Pages/ToolsPage.php:186
+msgid "Clear logs"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:26
+#: src/Admin/ProgressCard.php:27
+msgid "Progress"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:30
+msgid "Done"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:33
+msgid "Time left"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:37
+msgid "Pause"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:38
+msgid "Resume"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:39
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/ProgressCard.php:41
+msgid "You can close this page. The work continues in the background and progress is kept."
+msgstr ""
+
+#: src/Api/ConversionController.php:109
+msgid "Could not test: convert at least one image to WebP first, and make sure this site can reach itself."
+msgstr ""
+
+#: src/Api/ConversionController.php:111
+msgid "Working: the server sent WebP to a browser that accepts it, with the Vary: Accept header."
+msgstr ""
+
+#: src/Api/ConversionController.php:113
+msgid "Partly working: the server sent WebP, but without the Vary: Accept header, so caches may serve it to browsers that cannot show it."
+msgstr ""
+
+#. translators: %s: Content type.
+#: src/Api/ConversionController.php:117
+#, php-format
+msgid "Not active: the server sent %s. The rules are not in effect yet."
+msgstr ""
+
+#: src/Api/ConversionController.php:118
+msgid "no content type"
+msgstr ""
+
+#: src/Api/ItemsController.php:205
+msgid "Choose at least one image to restore."
+msgstr ""
+
+#: src/Core/Settings.php:336
+msgid "Backups stay on because disabling them was not confirmed."
+msgstr ""
+
+#: src/Health/SiteHealth.php:59
+msgid "PixelKeep image engine"
+msgstr ""
+
+#: src/Health/SiteHealth.php:63
+msgid "PixelKeep backup protection"
+msgstr ""
+
+#: src/Health/SiteHealth.php:67
+msgid "PixelKeep background queue"
+msgstr ""
+
+#: src/Health/SiteHealth.php:71
+msgid "PixelKeep uploads folder"
+msgstr ""
+
+#: src/Health/SiteHealth.php:84
+msgid "PixelKeep has a working image engine"
+msgstr ""
+
+#: src/Health/SiteHealth.php:84
+msgid "Imagick or GD passed a real encoding test on this server."
+msgstr ""
+
+#: src/Health/SiteHealth.php:86
+msgid "PixelKeep has no working image engine"
+msgstr ""
+
+#: src/Health/SiteHealth.php:86
+msgid "Neither Imagick nor GD works in PHP, so no image is optimized. Ask your host to enable one of them."
+msgstr ""
+
+#: src/Health/SiteHealth.php:96
+msgid "PixelKeep backups are blocked from the web"
+msgstr ""
+
+#: src/Health/SiteHealth.php:96
+msgid "A test request could not open the backup folder."
+msgstr ""
+
+#: src/Health/SiteHealth.php:99
+msgid "Add this rule to your Nginx site configuration: location ~* /wp-content/uploads/pixelkeep-(backups|tmp)/ { deny all; }"
+msgstr ""
+
+#: src/Health/SiteHealth.php:101
+msgid "PixelKeep backups can be opened from the web"
+msgstr ""
+
+#: src/Health/SiteHealth.php:112
+msgid "PixelKeep background jobs are on time"
+msgstr ""
+
+#: src/Health/SiteHealth.php:112
+msgid "No job has been waiting for more than an hour."
+msgstr ""
+
+#: src/Health/SiteHealth.php:117
+msgid "PixelKeep background jobs are behind"
+msgstr ""
+
+#. translators: %d: Number of jobs.
+#: src/Health/SiteHealth.php:120
+#, php-format
+msgid "%d job has been waiting for over an hour. WP-Cron may not be running: set up a system cron for wp-cron.php, or check that this site can reach itself."
+msgid_plural "%d jobs have been waiting for over an hour. WP-Cron may not be running: set up a system cron for wp-cron.php, or check that this site can reach itself."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Health/SiteHealth.php:133
+msgid "PixelKeep can write to the uploads folder"
+msgstr ""
+
+#: src/Health/SiteHealth.php:133
+msgid "Optimized images and backups can be saved."
+msgstr ""
+
+#: src/Health/SiteHealth.php:135
+msgid "PixelKeep cannot write to the uploads folder"
+msgstr ""
+
+#: src/Health/SiteHealth.php:135
+msgid "Images cannot be optimized or backed up. Check the folder permissions with your host."
+msgstr ""
+
+#: src/Health/SiteHealth.php:153
+msgid "Version"
+msgstr ""
+
+#: src/Health/SiteHealth.php:158
+#: src/Health/SiteHealth.php:162
+msgid "Not available"
+msgstr ""
+
+#: src/Health/SiteHealth.php:165
+msgid "Local programs"
+msgstr ""
+
+#: src/Health/SiteHealth.php:173
+msgid "Bytes saved"
+msgstr ""
+
+#: src/Health/SiteHealth.php:195
+msgid "Media"
+msgstr ""
+
+#: src/Storage/BackupAudit.php:107
+msgid "The backup file is missing."
+msgstr ""
+
+#: src/Storage/BackupAudit.php:109
+msgid "The backup no longer matches its checksum."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:25
+msgid "No image engine is available on this server."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:26
+msgid "This attachment is not an image."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:27
+msgid "This image format is not supported."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:28
+msgid "The image file is missing from the server."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:29
+msgid "This image is stored off-site, so it was left alone."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:30
+msgid "The file is outside the uploads folder, so it was left alone."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:31
+msgid "The image file could not be read. It may be damaged."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:32
+msgid "The file is larger than the maximum file size setting."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:33
+msgid "Processing this image would need more memory than PHP has available."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:34
+msgid "Animated images need Imagick. This server only has GD, so the file was left alone."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:35
+msgid "Animated PNG files are left alone to keep their animation."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:36
+msgid "GD would reduce this 16-bit PNG to 8-bit, so the file was left alone."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:37
+msgid "GIF images are excluded in the settings."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:38
+msgid "A site filter excluded this image."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:39
+msgid "The image engine could not open or write this file."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:40
+msgid "The temporary folder could not be created. Check the uploads folder permissions."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:41
+msgid "The backup could not be written, so the image was not changed."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:42
+msgid "There is not enough free disk space to back up this image."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:43
+msgid "The optimized file could not be written."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:44
+msgid "The image took longer than the timeout setting, so it was left unchanged."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:45
+msgid "There is no backup of this image to restore."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:46
+msgid "The backup failed its checksum, so it was not restored."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:47
+msgid "The original image could not be restored."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:48
+msgid "This image is already being processed."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:49
+msgid "The background worker stopped repeatedly on this image."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:50
+msgid "PHP stopped while processing this image."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:51
+msgid "No format is turned on, or this server cannot encode the ones that are."
+msgstr ""
+
+#: src/Support/ErrorCodes.php:52
+msgid "Something went wrong while processing this image."
+msgstr ""
+
+#: admin/js/admin.js:15
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#. translators: %d: Number of seconds.
+#: admin/js/admin.js:42
+#, js-format
+msgid "%ds"
+msgstr ""
+
+#. translators: %d: Number of minutes.
+#: admin/js/admin.js:50
+#, js-format
+msgid "%d min"
+msgstr ""
+
+#. translators: 1: Hours, 2: Minutes.
+#: admin/js/admin.js:56
+#, js-format
+msgid "%1$d h %2$d min"
+msgstr ""
+
+#. translators: 1: Images processed, 2: Total images.
+#: admin/js/admin.js:139
+#, js-format
+msgid "Processing: %1$d of %2$d images"
+msgstr ""
+
+#. translators: 1: Images processed, 2: Total images.
+#: admin/js/admin.js:146
+#, js-format
+msgid "Paused at %1$d of %2$d images"
+msgstr ""
+
+#. translators: 1: Images processed, 2: Total images.
+#: admin/js/admin.js:153
+#, js-format
+msgid "Cancelled at %1$d of %2$d images"
+msgstr ""
+
+#. translators: %d: Images processed.
+#: admin/js/admin.js:160
+#, js-format
+msgid "Finished. %d image processed."
+msgid_plural "Finished. %d images processed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: File name.
+#: admin/js/admin.js:198
+#, js-format
+msgid "Current file: %s"
+msgstr ""
+
+#. translators: %d: Number of images.
+#: admin/js/admin.js:223
+#, js-format
+msgid "%d image failed."
+msgid_plural "%d images failed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of images.
+#: admin/js/admin.js:241
+#, js-format
+msgid "%d image was restored and stays as it is until you optimize it again."
+msgid_plural "%d images were restored and stay as they are until you optimize them again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/admin.js:301
+msgid "Restore every original? Optimized files will be replaced by their backups."
+msgstr ""
+
+#: admin/js/admin.js:312
+msgid "Restore queued. It runs in the background."
+msgstr ""
+
+#. translators: 1: Estimated size, 2: Number of sampled images.
+#: admin/js/admin.js:342
+#, js-format
+msgid "About %1$s, based on a sample of %2$d image"
+msgid_plural "About %1$s, based on a sample of %2$d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/admin.js:352
+msgid "Could not measure a sample."
+msgstr ""
+
+#: admin/js/admin.js:384
+msgid "Testing…"
+msgstr ""
+
+#. translators: %d: Number of images.
+#: admin/js/admin.js:476
+#, js-format
+msgid "Rebuilt %d image so far…"
+msgid_plural "Rebuilt %d images so far…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of images.
+#: admin/js/admin.js:483
+#, js-format
+msgid "Done. Rebuilt records for %d image."
+msgid_plural "Done. Rebuilt records for %d images."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/admin.js:509
+msgid "Checking…"
+msgstr ""
+
+#. translators: 1: Backups checked, 2: Problems found.
+#: admin/js/admin.js:522
+#, js-format
+msgid "Checked %1$d backups. Problems found: %2$d."
+msgstr ""
+
+#. translators: %d: Number of files.
+#: admin/js/admin.js:556
+#, js-format
+msgid "%d orphaned backup found."
+msgid_plural "%d orphaned backups found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/admin.js:565
+msgid "Delete these backups"
+msgstr ""
+
+#: admin/js/admin.js:568
+msgid "Delete these backup files for good? Images in the Media Library are not affected."
+msgstr ""
+
+#. translators: %d: Number of files.
+#: admin/js/admin.js:576
+#, js-format
+msgid "Deleted %d backup."
+msgid_plural "Deleted %d backups."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/js/admin.js:689
+msgid "Optimized image"
+msgstr ""
+
+#: admin/js/admin.js:691
+msgid "Original image"
+msgstr ""
+
+#: admin/js/admin.js:711
+msgid "Compare original and optimized"
+msgstr ""
+
+#: admin/js/admin.js:748
+msgid "Dimensions"
+msgstr ""
+
+#: admin/js/admin.js:786
+msgid "Loading…"
+msgstr ""
+
+#: admin/js/admin.js:807
+msgid "This image has not been processed yet."
+msgstr ""
+
+#: admin/js/admin.js:812
+#: admin/js/admin.js:821
+msgid "Close"
+msgstr ""
+
+#: admin/js/admin.js:839
+msgid "Restore the original of this image?"
+msgstr ""
+
+#: admin/js/admin.js:849
+msgid "Working…"
+msgstr ""
