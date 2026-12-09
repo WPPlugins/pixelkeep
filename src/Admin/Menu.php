@@ -64,9 +64,9 @@ final class Menu {
 	/**
 	 * The PixelKeep mark in one color, which WordPress repaints to match the admin color scheme.
 	 *
-	 * A photo whose edge turns into shrinking pixels. Same shapes as the plugin directory icon.
+	 * A photo frame with a speed gauge badge. Same shapes as the plugin directory icon.
 	 */
-	private const ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" fill-rule="evenodd" d="M3.5 4h7A2.5 2.5 0 0 1 13 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 1 13.5v-7A2.5 2.5 0 0 1 3.5 4zM2.4 15l4-5.2 2.2 2.7 1.5-1.4 2.2 2.7V15zM8.6 7.3a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0z"/><path fill="black" d="M14.6 6.4h2.6a.6.6 0 0 1 .6.6v2.6a.6.6 0 0 1-.6.6h-2.6a.6.6 0 0 1-.6-.6V7a.6.6 0 0 1 .6-.6zm0 4.8h2.6a.6.6 0 0 1 .6.6v2.6a.6.6 0 0 1-.6.6h-2.6a.6.6 0 0 1-.6-.6v-2.6a.6.6 0 0 1 .6-.6zM18.6 7.6h.9a.4.4 0 0 1 .4.4v.9a.4.4 0 0 1-.4.4h-.9a.4.4 0 0 1-.4-.4V8a.4.4 0 0 1 .4-.4zm0 4.8h.9a.4.4 0 0 1 .4.4v.9a.4.4 0 0 1-.4.4h-.9a.4.4 0 0 1-.4-.4v-.9a.4.4 0 0 1 .4-.4z" opacity=".7"/></svg>';
+	private const ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><defs><clipPath id="pk-gap"><path clip-rule="evenodd" d="M0 0H20V20H0ZM9.1 15a5.9 5.9 0 1 0 11.8 0a5.9 5.9 0 1 0-11.8 0Z"/></clipPath></defs><g clip-path="url(#pk-gap)"><path fill="black" fill-rule="evenodd" d="M3.3 3h8.9a2.3 2.3 0 0 1 2.3 2.3v6.4a2.3 2.3 0 0 1-2.3 2.3H3.3A2.3 2.3 0 0 1 1 11.7V5.3A2.3 2.3 0 0 1 3.3 3zM3.5 4.7a.8.8 0 0 0-.8.8v6a.8.8 0 0 0 .8.8h8.5a.8.8 0 0 0 .8-.8v-6a.8.8 0 0 0-.8-.8z"/><path fill="black" d="M2.7 12.3 7.3 8l2.1 1.9 1.2-1 2.2 2v1.4zM4.35 7.3a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0z"/></g><path fill="black" fill-rule="evenodd" d="M10.4 15a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0zM11.99 14.51A3.2 3.2 0 0 1 18.01 14.51L16.88 14.92A2 2 0 0 0 13.12 14.92zM15.85 14.13 15.52 15.9 14.7 16.12 14.48 15.3z"/></svg>';
 
 	/**
 	 * Returns the menu icon as the data URI WordPress expects for SVG menu icons.

@@ -3,7 +3,7 @@
         'name' => 'pixelkeep/pixelkeep',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'd2d4ddeb67182a9bde227352ff38ef32d589a685',
+        'reference' => '8292947142add39d7000539d14b902d217340af7',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'pixelkeep/pixelkeep' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'd2d4ddeb67182a9bde227352ff38ef32d589a685',
+            'reference' => '8292947142add39d7000539d14b902d217340af7',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
