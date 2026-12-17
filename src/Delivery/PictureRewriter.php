@@ -28,6 +28,13 @@ final class PictureRewriter {
 	private array $inside_picture = array();
 
 	/**
+	 * Whether the HTML being handled holds a WooCommerce variation form.
+	 *
+	 * @var bool
+	 */
+	private bool $has_variations = false;
+
+	/**
 	 * Marks an img this plugin has wrapped, so a second pass over the same HTML leaves it alone.
 	 * Some builders, Divi among them, run WordPress's image filter more than once.
 	 */
@@ -65,6 +72,7 @@ final class PictureRewriter {
 	 * @return mixed
 	 */
 	public function note_existing_pictures( $content ) {
+		$this->note_variations( is_string( $content ) ? $content : '' );
 		if ( is_string( $content ) && str_contains( $content, '<picture' ) && preg_match_all( '#<picture\b.*?</picture>#is', $content, $pictures ) ) {
 			foreach ( $pictures[0] as $picture ) {
 				$tags = new WP_HTML_Tag_Processor( $picture );
@@ -84,7 +92,30 @@ final class PictureRewriter {
 	 */
 	public function forget_existing_pictures( $content ) {
 		$this->inside_picture = array();
+		$this->note_variations( '' );
 		return $content;
+	}
+
+	/**
+	 * Remembers whether HTML holds a WooCommerce variation form, whose script swaps the product image.
+	 *
+	 * @param string $html HTML about to be handled, or empty when done.
+	 * @return void
+	 */
+	public function note_variations( string $html ): void {
+		$this->has_variations = str_contains( $html, 'variations_form' );
+	}
+
+	/**
+	 * Whether WooCommerce's script changes this image when a shopper picks a variation.
+	 *
+	 * It sets a new src, but in a picture the browser would go on showing the old source.
+	 *
+	 * @param WP_HTML_Tag_Processor $tag Processor at the image.
+	 * @return bool
+	 */
+	private function is_variation_image( WP_HTML_Tag_Processor $tag ): bool {
+		return $this->has_variations && null !== $tag->get_attribute( 'data-large_image' ) && true === $tag->has_class( 'wp-post-image' );
 	}
 
 	/**
@@ -138,7 +169,7 @@ final class PictureRewriter {
 			return $image;
 		}
 		$src = (string) $tag->get_attribute( 'src' );
-		if ( '' === $src || isset( $this->inside_picture[ $src ] ) || null !== $tag->get_attribute( self::MARKER ) ) {
+		if ( '' === $src || isset( $this->inside_picture[ $src ] ) || null !== $tag->get_attribute( self::MARKER ) || $this->is_variation_image( $tag ) ) {
 			return $image;
 		}
 

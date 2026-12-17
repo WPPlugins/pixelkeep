@@ -4,7 +4,7 @@ Tags: images, optimization, compression, performance, media
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ The Media Library shows the reason. Common ones are a file too large for the ava
 8. Tools: rebuild records, verify backup checksums and find orphaned backups.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixed: on WooCommerce products with variations, the product image did not change when a shopper picked one.
 
 = 1.3.0 =
 * The Overview now shows how much smaller your WebP and AVIF copies are, apart from the space saved on originals.

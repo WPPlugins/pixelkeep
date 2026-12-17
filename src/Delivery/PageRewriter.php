@@ -118,6 +118,7 @@ final class PageRewriter {
 			return $html;
 		}
 
+		$this->picture->note_variations( $html );
 		$result = preg_replace_callback(
 			$pattern,
 			function ( array $found ) use ( $ids ): string {
@@ -129,6 +130,7 @@ final class PageRewriter {
 			},
 			$html
 		);
+		$this->picture->note_variations( '' );
 		return is_string( $result ) ? $result : $html;
 	}
 
