@@ -21,6 +21,7 @@ use PixelKeep\Admin\Pages\NetworkSettingsPage;
 use PixelKeep\Admin\Pages\OverviewPage;
 use PixelKeep\Admin\Pages\SettingsPage;
 use PixelKeep\Admin\Pages\ToolsPage;
+use PixelKeep\Admin\SetupSteps;
 use PixelKeep\Api\BulkController;
 use PixelKeep\Api\ConversionController;
 use PixelKeep\Api\HistoryController;
@@ -264,7 +265,8 @@ final class Plugin {
 		$c->set( NetworkSettingsPage::class, fn( Container $c ) => new NetworkSettingsPage( $c->get( Settings::class ), $c->get( SettingsPage::class ) ) );
 		$c->set( ToolsController::class, fn( Container $c ) => new ToolsController( $c->get( Capabilities::class ), $c->get( LogRepository::class ), $c->get( LibraryScanner::class ), $c->get( BackupManager::class ), $c->get( BackupAudit::class ), $c->get( RecordRebuilder::class ) ) );
 
-		$c->set( OverviewPage::class, fn( Container $c ) => new OverviewPage( $c->get( Stats::class ), $c->get( LibraryScanner::class ), $c->get( Capabilities::class ), $c->get( ItemsRepository::class ), $c->get( Settings::class ), $c->get( BackupManager::class ) ) );
+		$c->set( OverviewPage::class, fn( Container $c ) => new OverviewPage( $c->get( Stats::class ), $c->get( LibraryScanner::class ), $c->get( Capabilities::class ), $c->get( ItemsRepository::class ), $c->get( Settings::class ), $c->get( BackupManager::class ), $c->get( SetupSteps::class ) ) );
+		$c->set( SetupSteps::class, fn( Container $c ) => new SetupSteps( $c->get( Settings::class ), $c->get( LibraryScanner::class ), $c->get( Converter::class ) ) );
 		$c->set( ConversionPage::class, fn( Container $c ) => new ConversionPage( $c->get( Settings::class ), $c->get( Capabilities::class ), $c->get( LibraryScanner::class ), $c->get( ItemsRepository::class ), $c->get( BulkRun::class ), $c->get( RewriteRules::class ), $c->get( PictureRewriter::class ), $c->get( BinaryRunner::class ) ) );
 		$c->set( BulkPage::class, fn( Container $c ) => new BulkPage( $c->get( LibraryScanner::class ), $c->get( Settings::class ), $c->get( BulkRun::class ), $c->get( ItemsRepository::class ) ) );
 		$c->set( HistoryPage::class, fn( Container $c ) => new HistoryPage( $c->get( ItemsRepository::class ) ) );
@@ -280,7 +282,7 @@ final class Plugin {
 
 		$c->set(
 			Commands::class,
-			fn( Container $c ) => new Commands( $c->get( Stats::class ), $c->get( LibraryScanner::class ), $c->get( Capabilities::class ), $c->get( Optimizer::class ), $c->get( Restorer::class ), $c->get( Lock::class ), $c->get( Converter::class ) )
+			fn( Container $c ) => new Commands( $c->get( Stats::class ), $c->get( LibraryScanner::class ), $c->get( Capabilities::class ), $c->get( Optimizer::class ), $c->get( Restorer::class ), $c->get( Lock::class ), $c->get( Converter::class ), $c->get( ItemsRepository::class ) )
 		);
 	}
 }

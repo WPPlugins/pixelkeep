@@ -7,6 +7,7 @@
 
 namespace PixelKeep\Api;
 
+use PixelKeep\Admin\SetupSteps;
 use PixelKeep\Engine\Capabilities;
 use PixelKeep\Storage\BackupAudit;
 use PixelKeep\Storage\BackupManager;
@@ -50,6 +51,7 @@ final class ToolsController extends Controller {
 		$routes = array(
 			'/tools/recheck'        => 'recheck',
 			'/tools/clear-logs'     => 'clear_logs',
+			'/tools/hide-setup'     => 'hide_setup',
 			'/tools/scan'           => 'scan',
 			'/tools/rebuild'        => 'rebuild',
 			'/tools/verify'         => 'verify',
@@ -138,6 +140,16 @@ final class ToolsController extends Controller {
 	public function clear_logs(): WP_REST_Response {
 		$this->log->clear();
 		return new WP_REST_Response( array( 'cleared' => true ) );
+	}
+
+	/**
+	 * Hides the first-run steps on the Overview page.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function hide_setup(): WP_REST_Response {
+		SetupSteps::finish();
+		return new WP_REST_Response( array( 'hidden' => true ) );
 	}
 
 	/**

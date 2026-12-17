@@ -41,6 +41,29 @@ final class Format {
 	}
 
 	/**
+	 * Returns how a file was encoded: its quality, or "Lossless" for a lossless WebP copy.
+	 *
+	 * @param array<string, mixed> $row Record row.
+	 * @return string Empty when not known.
+	 */
+	public static function quality( array $row ): string {
+		if ( null !== $row['quality'] ) {
+			return (string) (int) $row['quality'];
+		}
+		return self::is_lossless_copy( $row ) ? __( 'Lossless', 'pixelkeep' ) : '';
+	}
+
+	/**
+	 * Whether a row is a lossless WebP copy. After a rebuild the method can be blank, and then nobody knows.
+	 *
+	 * @param array<string, mixed> $row Record row.
+	 * @return bool
+	 */
+	public static function is_lossless_copy( array $row ): bool {
+		return null === $row['quality'] && 1 === (int) $row['is_derivative'] && '' !== (string) $row['method'];
+	}
+
+	/**
 	 * Returns the label for a status.
 	 *
 	 * @param string $status Status.

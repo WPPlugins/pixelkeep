@@ -62,6 +62,7 @@ final class OverviewController extends Controller {
 				'scanned' => null !== $this->scanner->last_scan(),
 				'counts'  => $this->scanner->counts(),
 				'totals'  => $this->stats->totals(),
+				'formats' => (object) $this->items->format_totals(),
 				'engines' => array(
 					'imagick' => $this->capabilities->imagick_usable(),
 					'gd'      => $this->capabilities->gd_usable(),

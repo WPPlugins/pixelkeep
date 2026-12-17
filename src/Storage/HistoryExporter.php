@@ -7,6 +7,8 @@
 
 namespace PixelKeep\Storage;
 
+use PixelKeep\Admin\Format;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -52,7 +54,7 @@ final class HistoryExporter {
 						(int) $row['w_after'],
 						(int) $row['h_after'],
 						(string) $row['method'],
-						null === $row['quality'] ? '' : (int) $row['quality'],
+						Format::is_lossless_copy( $row ) ? 'lossless' : ( null === $row['quality'] ? '' : (int) $row['quality'] ),
 						(string) $row['status'],
 						(string) $row['error_code'],
 						(string) $row['updated_at'],

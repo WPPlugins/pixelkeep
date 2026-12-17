@@ -10,6 +10,7 @@ namespace PixelKeep\Admin\Pages;
 use PixelKeep\Admin\ActivityChart;
 use PixelKeep\Admin\Format;
 use PixelKeep\Admin\Menu;
+use PixelKeep\Admin\SetupSteps;
 use PixelKeep\Core\Settings;
 use PixelKeep\Engine\Capabilities;
 use PixelKeep\Storage\BackupManager;
@@ -34,6 +35,7 @@ final class OverviewPage {
 	 * @param ItemsRepository $items        Records table.
 	 * @param Settings        $settings     Plugin settings.
 	 * @param BackupManager   $backups      Backups.
+	 * @param SetupSteps      $setup        First-run steps.
 	 */
 	public function __construct(
 		private readonly Stats $stats,
@@ -41,7 +43,8 @@ final class OverviewPage {
 		private readonly Capabilities $capabilities,
 		private readonly ItemsRepository $items,
 		private readonly Settings $settings,
-		private readonly BackupManager $backups
+		private readonly BackupManager $backups,
+		private readonly SetupSteps $setup
 	) {}
 
 	/**
@@ -54,11 +57,15 @@ final class OverviewPage {
 		$counts  = $this->scanner->counts();
 		$totals  = $this->stats->totals();
 		$saved   = max( 0, $totals['bytes_before'] - $totals['bytes_after'] );
+		$formats = $scanned ? $this->items->format_totals() : array();
+		$setup   = $this->setup->is_needed();
 		?>
 		<div class="wrap pixelkeep-app">
 			<h1><?php esc_html_e( 'PixelKeep Overview', 'pixelkeep' ); ?></h1>
 
-			<?php if ( ! $scanned ) : ?>
+			<?php if ( $setup ) : ?>
+				<?php $this->setup->render(); ?>
+			<?php elseif ( ! $scanned ) : ?>
 				<div class="pixelkeep-card pixelkeep-banner">
 					<div>
 						<h2><?php esc_html_e( 'Not scanned yet', 'pixelkeep' ); ?></h2>
@@ -75,12 +82,20 @@ final class OverviewPage {
 				$this->tile( __( 'Pending', 'pixelkeep' ), $scanned ? number_format_i18n( $counts['pending'] ) : null );
 				$this->tile( __( 'Space saved', 'pixelkeep' ), $scanned ? Format::bytes( $saved ) : null );
 				$this->tile( __( 'Average saved', 'pixelkeep' ), $scanned ? Format::saved_percent( $totals['bytes_before'], $totals['bytes_after'] ) : null );
-				$this->tile( __( 'With WebP', 'pixelkeep' ), $scanned ? number_format_i18n( $this->items->count_images_with_format( 'webp' ) ) : null );
-				$this->tile( __( 'With AVIF', 'pixelkeep' ), $scanned ? number_format_i18n( $this->items->count_images_with_format( 'avif' ) ) : null );
+				foreach ( $formats as $format => $sums ) {
+					$this->tile(
+						sprintf(
+							/* translators: %s: WebP or AVIF. */
+							__( 'Smaller with %s', 'pixelkeep' ),
+							self::format_name( $format )
+						),
+						Format::saved_percent( $sums['bytes_before'], $sums['bytes_after'] )
+					);
+				}
 				?>
 			</div>
 
-			<?php if ( $scanned && $counts['pending'] > 0 ) : ?>
+			<?php if ( ! $setup && $scanned && $counts['pending'] > 0 ) : ?>
 				<p>
 					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::SLUG_BULK ) ); ?>">
 						<?php
@@ -110,6 +125,13 @@ final class OverviewPage {
 						?>
 					</a>
 				</p>
+			<?php endif; ?>
+
+			<?php if ( array() !== $formats ) : ?>
+				<div class="pixelkeep-card">
+					<h2><?php esc_html_e( 'WebP and AVIF copies', 'pixelkeep' ); ?></h2>
+					<?php $this->format_savings( $formats ); ?>
+				</div>
 			<?php endif; ?>
 
 			<div class="pixelkeep-card">
@@ -151,6 +173,60 @@ final class OverviewPage {
 			esc_html( $value ?? __( 'Not scanned yet', 'pixelkeep' ) ),
 			null === $value ? ' pixelkeep-tile__value--empty' : ''
 		);
+	}
+
+	/**
+	 * Returns a format's display name.
+	 *
+	 * @param string $format `webp` or `avif`.
+	 * @return string
+	 */
+	private static function format_name( string $format ): string {
+		return 'webp' === $format ? 'WebP' : strtoupper( $format );
+	}
+
+	/**
+	 * Prints how much smaller each format's copies are than the files they stand in for.
+	 *
+	 * @param array<string, array{images: int, bytes_before: int, bytes_after: int}> $formats Totals by format.
+	 * @return void
+	 */
+	private function format_savings( array $formats ): void {
+		?>
+		<div class="pixelkeep-table-scroll">
+			<table class="widefat striped">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Format', 'pixelkeep' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Images', 'pixelkeep' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Originals', 'pixelkeep' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Copies', 'pixelkeep' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Smaller by', 'pixelkeep' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $formats as $format => $sums ) : ?>
+						<tr>
+							<th scope="row"><?php echo esc_html( self::format_name( $format ) ); ?></th>
+							<td><?php echo esc_html( number_format_i18n( $sums['images'] ) ); ?></td>
+							<td><?php echo esc_html( Format::bytes( $sums['bytes_before'] ) ); ?></td>
+							<td><?php echo esc_html( Format::bytes( $sums['bytes_after'] ) ); ?></td>
+							<td><?php echo esc_html( Format::saved_percent( $sums['bytes_before'], $sums['bytes_after'] ) ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+		<p class="pixelkeep-muted">
+			<?php
+			echo esc_html(
+				'off' === $this->settings->get( 'delivery' )
+					? __( 'Delivery is off, so visitors still download the originals. Copies are extra files, so they do not count as space saved.', 'pixelkeep' )
+					: __( 'Browsers that support a format can download its copy instead of the original. Copies are extra files, so they do not count as space saved.', 'pixelkeep' )
+			);
+			?>
+		</p>
+		<?php
 	}
 
 	/**

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PixelKeep
  * Description:       Self-hosted image optimization with Imagick or GD. WebP and AVIF, backups and restore. No external APIs.
- * Version:           1.2.1
+ * Version:           1.3.0
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            PixelKeep
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PIXELKEEP_VERSION', '1.2.1' );
+define( 'PIXELKEEP_VERSION', '1.3.0' );
 define( 'PIXELKEEP_FILE', __FILE__ );
 define( 'PIXELKEEP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PIXELKEEP_URL', plugin_dir_url( __FILE__ ) );

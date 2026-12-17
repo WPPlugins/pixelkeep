@@ -37,6 +37,7 @@ class ComposerStaticInitfd34bb6111cf71bbd58b0ccadf13cd1d
         'PixelKeep\\Admin\\Pages\\SettingsPage' => __DIR__ . '/../..' . '/src/Admin/Pages/SettingsPage.php',
         'PixelKeep\\Admin\\Pages\\ToolsPage' => __DIR__ . '/../..' . '/src/Admin/Pages/ToolsPage.php',
         'PixelKeep\\Admin\\ProgressCard' => __DIR__ . '/../..' . '/src/Admin/ProgressCard.php',
+        'PixelKeep\\Admin\\SetupSteps' => __DIR__ . '/../..' . '/src/Admin/SetupSteps.php',
         'PixelKeep\\Api\\BulkController' => __DIR__ . '/../..' . '/src/Api/BulkController.php',
         'PixelKeep\\Api\\Controller' => __DIR__ . '/../..' . '/src/Api/Controller.php',
         'PixelKeep\\Api\\ConversionController' => __DIR__ . '/../..' . '/src/Api/ConversionController.php',

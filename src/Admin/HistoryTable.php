@@ -116,7 +116,8 @@ final class HistoryTable extends WP_List_Table {
 			case 'method':
 				return esc_html( (string) $item['method'] );
 			case 'quality':
-				return null === $item['quality'] ? '&mdash;' : esc_html( (string) $item['quality'] );
+				$quality = Format::quality( $item );
+				return '' === $quality ? '&mdash;' : esc_html( $quality );
 			case 'status':
 				return Format::status_pill( (string) $item['status'], (string) $item['error_code'] );
 			case 'date':

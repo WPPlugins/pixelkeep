@@ -153,6 +153,34 @@ final class ItemsRepository {
 	}
 
 	/**
+	 * Sums each format's copies against the files they stand in for.
+	 *
+	 * Two sizes can share one file, which then has a row for each. The checksum makes sure
+	 * such a file counts once.
+	 *
+	 * @return array<string, array{images: int, bytes_before: int, bytes_after: int}> By format, only formats that have copies.
+	 */
+	public function format_totals(): array {
+		global $wpdb;
+		$table  = $this->table();
+		$rows   = $wpdb->get_results(
+			"SELECT format, COUNT(DISTINCT attachment_id) AS images, SUM(bytes_before) AS b, SUM(bytes_after) AS a
+			FROM (SELECT DISTINCT attachment_id, format, checksum, bytes_before, bytes_after FROM {$table} WHERE is_derivative = 1) copies
+			GROUP BY format ORDER BY format DESC",
+			ARRAY_A
+		);
+		$totals = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$totals[ (string) $row['format'] ] = array(
+				'images'       => (int) $row['images'],
+				'bytes_before' => (int) $row['b'],
+				'bytes_after'  => (int) $row['a'],
+			);
+		}
+		return $totals;
+	}
+
+	/**
 	 * Returns an attachment's rows for its own files, without derivatives.
 	 *
 	 * @param int $attachment_id Attachment ID.

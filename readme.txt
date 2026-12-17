@@ -4,7 +4,7 @@ Tags: images, optimization, compression, performance, media
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ PixelKeep bundles [Action Scheduler](https://actionscheduler.org/) (GPL-3.0-or-l
 
 = Does it create WebP and AVIF? =
 
-Yes, once you turn them on under Settings → Modern formats. Your originals stay as they are, and browsers that support neither format load the original. A copy is only kept when it is smaller, so with Lossless WebP on, most photos get none.
+Yes, once you turn them on under Settings → Modern formats. Your originals stay as they are, and browsers that support neither format load the original. A copy is only kept when it is smaller, so with Lossless WebP on, most photos get none. With it off, a PNG gets the smaller of a lossy and a lossless copy.
 
 = What does my server need? =
 
@@ -66,7 +66,7 @@ The Media Library shows the reason. Common ones are a file too large for the ava
 
 == Screenshots ==
 
-1. Overview: library totals, space saved per day and the active image engine.
+1. Overview: space saved, how much smaller the WebP copies are, and space saved per day.
 2. Media Library: status, sizes, savings and formats for each image, with filters.
 3. Details for one image: every size before and after, including its WebP copies.
 4. Bulk Optimization: scan the library, optimize pending images or restore all originals.
@@ -76,6 +76,13 @@ The Media Library shows the reason. Common ones are a file too large for the ava
 8. Tools: rebuild records, verify backup checksums and find orphaned backups.
 
 == Changelog ==
+
+= 1.3.0 =
+* The Overview now shows how much smaller your WebP and AVIF copies are, apart from the space saved on originals.
+* PNG images get the smaller of a lossy and a lossless WebP copy. Existing PNG images are listed under Format Conversion, so you can convert them again.
+* First-run steps on the Overview page, which you can hide.
+* History shows which WebP copies are lossless.
+* Image details open at the top, also for images with many sizes.
 
 = 1.2.1 =
 * New icon and admin menu icon.

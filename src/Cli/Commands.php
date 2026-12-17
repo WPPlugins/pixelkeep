@@ -14,6 +14,7 @@ use PixelKeep\Pipeline\OptimizeResult;
 use PixelKeep\Pipeline\Optimizer;
 use PixelKeep\Pipeline\Restorer;
 use PixelKeep\Queue\Lock;
+use PixelKeep\Storage\ItemsRepository;
 use PixelKeep\Storage\LibraryScanner;
 use PixelKeep\Storage\Stats;
 use PixelKeep\Support\ErrorCodes;
@@ -31,13 +32,14 @@ final class Commands {
 	/**
 	 * Builds the commands.
 	 *
-	 * @param Stats          $stats        Totals.
-	 * @param LibraryScanner $scanner      Library queries.
-	 * @param Capabilities   $capabilities Server capabilities.
-	 * @param Optimizer      $optimizer    Optimization pipeline.
-	 * @param Restorer       $restorer     Restore pipeline.
-	 * @param Lock           $lock         Lock service.
-	 * @param Converter      $converter    Derivative pipeline.
+	 * @param Stats           $stats        Totals.
+	 * @param LibraryScanner  $scanner      Library queries.
+	 * @param Capabilities    $capabilities Server capabilities.
+	 * @param Optimizer       $optimizer    Optimization pipeline.
+	 * @param Restorer        $restorer     Restore pipeline.
+	 * @param Lock            $lock         Lock service.
+	 * @param Converter       $converter    Derivative pipeline.
+	 * @param ItemsRepository $items Records table.
 	 */
 	public function __construct(
 		private readonly Stats $stats,
@@ -46,7 +48,8 @@ final class Commands {
 		private readonly Optimizer $optimizer,
 		private readonly Restorer $restorer,
 		private readonly Lock $lock,
-		private readonly Converter $converter
+		private readonly Converter $converter,
+		private readonly ItemsRepository $items
 	) {}
 
 	/**
@@ -85,6 +88,9 @@ final class Commands {
 			'imagick'   => $this->capabilities->imagick_usable() ? 'usable' : 'unavailable',
 			'gd'        => $this->capabilities->gd_usable() ? 'usable' : 'unavailable',
 		);
+		foreach ( $this->items->format_totals() as $format => $sums ) {
+			$rows[ $format ] = sprintf( '%d images, %s smaller', $sums['images'], Format::saved_percent( $sums['bytes_before'], $sums['bytes_after'] ) );
+		}
 
 		if ( 'json' === ( $assoc_args['format'] ?? 'table' ) ) {
 			WP_CLI::line( (string) wp_json_encode( $rows ) );

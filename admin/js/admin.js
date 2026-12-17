@@ -87,6 +87,19 @@
 			} );
 		}
 
+		const hideSetup = document.querySelector( '[data-pixelkeep-hide-setup]' );
+		if ( hideSetup ) {
+			hideSetup.addEventListener( 'click', () => {
+				hideSetup.disabled = true;
+				post( '/tools/hide-setup' )
+					.then( () => window.location.reload() )
+					.catch( ( error ) => {
+						hideSetup.disabled = false;
+						announce( errorMessage( error ) );
+					} );
+			} );
+		}
+
 		const clearLogs = document.querySelector( '[data-pixelkeep-clear-logs]' );
 		if ( clearLogs ) {
 			clearLogs.addEventListener( 'click', () => {
@@ -769,7 +782,7 @@
 				file.after_label || '0 B',
 				file.saved_pct + '%',
 				file.method || '—',
-				file.quality === null ? '—' : String( file.quality ),
+				file.quality_label || '—',
 				file.updated_at,
 			].forEach( ( value ) => row.appendChild( element( 'td', {}, value ) ) );
 			body.appendChild( row );
@@ -792,7 +805,8 @@
 		get( '/items/' + id )
 			.then( ( item ) => {
 				dialog.textContent = '';
-				dialog.appendChild( element( 'h2', { id: 'pixelkeep-details-title' }, item.title ) );
+				const title = element( 'h2', { id: 'pixelkeep-details-title', tabindex: '-1' }, item.title );
+				dialog.appendChild( title );
 
 				if ( item.message ) {
 					dialog.appendChild( element( 'p', {}, item.message ) );
@@ -813,7 +827,8 @@
 				close.addEventListener( 'click', () => dialog.close() );
 				actions.appendChild( close );
 				dialog.appendChild( actions );
-				close.focus();
+				// Focusing the Close button would scroll a long list of sizes to its end.
+				title.focus();
 			} )
 			.catch( ( error ) => {
 				dialog.textContent = '';

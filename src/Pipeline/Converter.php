@@ -35,6 +35,11 @@ defined( 'ABSPATH' ) || exit;
 final class Converter {
 
 	/**
+	 * Marks PNG images whose WebP copy is the smaller of lossy and lossless, so older copies are made again.
+	 */
+	private const PNG_RULE = ':smaller-of-two';
+
+	/**
 	 * Builds the converter.
 	 *
 	 * @param Settings         $settings     Plugin settings.
@@ -120,7 +125,7 @@ final class Converter {
 			}
 
 			$hash        = $this->settings->conversion_hash();
-			$fingerprint = $this->optimizer->fingerprint( $plan['files'] );
+			$fingerprint = $this->optimizer->fingerprint( $plan['files'] ) . ( 'image/png' === $plan['mime'] ? self::PNG_RULE : '' );
 			$conversion  = $this->state->get( $id )['conversion'] ?? array();
 			if ( ! $force && ! isset( $args['formats'] ) && ( $conversion['hash'] ?? '' ) === $hash && ( $conversion['fingerprint'] ?? '' ) === $fingerprint ) {
 				$status = array() === $this->derivatives->formats( $id ) ? OptimizeResult::ALREADY_OPTIMAL : OptimizeResult::OPTIMIZED;
@@ -225,7 +230,6 @@ final class Converter {
 	 */
 	private function render_format( array $plan, string $format, string $work_dir, int $deadline ): array|WP_Error {
 		$animated = $plan['info']->is_animated();
-		$mime     = 'image/' . $format;
 		$results  = array();
 
 		if ( $animated && 'avif' === $format ) {
@@ -266,47 +270,107 @@ final class Converter {
 				return new WP_Error( 'timeout', 'Time budget used up.' );
 			}
 
-			$temp    = $work_dir . '/' . $format . '-' . $index . '-' . wp_basename( $file['path'] ) . '.' . $format;
-			$options = $this->encode_options( $plan, $format, $file['name'] );
-			$size    = $this->render_file( $editor, $temp, $options, $file, $animated, $tool );
-			if ( ! is_wp_error( $size ) && ! $animated && null !== $file['box'] && ( $size['width'] !== $file['width'] || $size['height'] !== $file['height'] ) ) {
-				// Rounding can differ from the original resize, and a srcset width must stay true.
-				$file['box']['crop'] = true;
-				$size                = $this->render_file( $editor, $temp, $options, $file, false, $tool );
+			$best = null;
+			foreach ( $this->encode_attempts( $plan, $format, $file['name'], $animated ) as $attempt => $options ) {
+				if ( $attempt > 0 && time() > $deadline ) {
+					break;
+				}
+				$temp   = $work_dir . '/' . $format . '-' . $index . '-' . $attempt . '-' . wp_basename( $file['path'] ) . '.' . $format;
+				$render = $this->render_copy( $editor, $temp, $options, $file, $plan, $format, $tool, $policy );
+				if ( is_wp_error( $render ) && 0 === $attempt ) {
+					return $render;
+				}
+				if ( ! is_array( $render ) || ( null !== $best && $render['bytes'] > $best['bytes'] ) ) {
+					wp_delete_file( $temp );
+					continue;
+				}
+				if ( null !== $best ) {
+					wp_delete_file( $best['temp'] );
+				}
+				$best = $render;
 			}
-			if ( is_wp_error( $size ) ) {
-				return new WP_Error( 'engine_error', $size->get_error_message() );
+			if ( null !== $best ) {
+				$results[] = $best;
 			}
-
-			if ( ! $animated && ! $this->stripper->finalize( $temp, $plan['source'], $policy ) ) {
-				continue;
-			}
-
-			$output = ImageInfo::probe( $temp );
-			$before = (int) filesize( $file['path'] );
-			if ( null === $output || $output->mime !== $mime || ! $this->should_keep( $before, $output->bytes ) ) {
-				continue;
-			}
-			if ( 'webp' === $format && $plan['info']->has_alpha && ! $output->has_alpha ) {
-				continue;
-			}
-			if ( $animated && $output->frames !== $plan['info']->frames ) {
-				continue;
-			}
-
-			$results[] = array(
-				'file'    => $file,
-				'temp'    => $temp,
-				'bytes'   => $output->bytes,
-				'before'  => $before,
-				'width'   => $output->width,
-				'height'  => $output->height,
-				'quality' => $options->lossless ? null : $options->quality,
-				'method'  => $tool ?? $editor->engine_name(),
-			);
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Returns the ways to encode a file. The smallest usable result wins, and a tie goes to the last.
+	 *
+	 * Neither kind of WebP always wins for a PNG: lossless suits graphics and lossy suits photos.
+	 * With Lossless WebP on, lossy is never tried.
+	 *
+	 * @param array<string, mixed> $plan     Optimizer plan.
+	 * @param string               $format   `webp` or `avif`.
+	 * @param string               $name     Size name.
+	 * @param bool                 $animated Whether the image is animated.
+	 * @phpstan-param Plan $plan
+	 * @return array<int, EncodeOptions>
+	 */
+	private function encode_attempts( array $plan, string $format, string $name, bool $animated ): array {
+		$options  = $this->encode_options( $plan, $format, $name );
+		$attempts = array( $options );
+		if ( 'webp' === $format && 'image/png' === $plan['mime'] && ! $options->lossless && ! $animated ) {
+			$attempts[] = new EncodeOptions( $options->mime, $options->quality, true );
+		}
+		return $attempts;
+	}
+
+	/**
+	 * Renders one copy and checks that it is worth keeping.
+	 *
+	 * @param OptimizingEditor     $editor  Editor.
+	 * @param string               $temp    Output path.
+	 * @param EncodeOptions        $options Encoding parameters.
+	 * @param array<string, mixed> $file    Planned file.
+	 * @param array<string, mixed> $plan    Optimizer plan.
+	 * @param string               $format  `webp` or `avif`.
+	 * @param string|null          $tool    Program name.
+	 * @param array<string, bool>  $policy  Metadata policy.
+	 * @phpstan-param Plan $plan
+	 * @return array<string, mixed>|WP_Error|null Null when the copy is not usable or not smaller.
+	 */
+	private function render_copy( OptimizingEditor $editor, string $temp, EncodeOptions $options, array $file, array $plan, string $format, ?string $tool, array $policy ): array|WP_Error|null {
+		$animated = $plan['info']->is_animated();
+		$size     = $this->render_file( $editor, $temp, $options, $file, $animated, $tool );
+		if ( ! is_wp_error( $size ) && ! $animated && null !== $file['box'] && ( $size['width'] !== $file['width'] || $size['height'] !== $file['height'] ) ) {
+			// Rounding can differ from the original resize, and a srcset width must stay true.
+			$file['box']['crop'] = true;
+			$size                = $this->render_file( $editor, $temp, $options, $file, false, $tool );
+		}
+		if ( is_wp_error( $size ) ) {
+			return new WP_Error( 'engine_error', $size->get_error_message() );
+		}
+
+		if ( ! $animated && ! $this->stripper->finalize( $temp, $plan['source'], $policy ) ) {
+			return null;
+		}
+
+		$output = ImageInfo::probe( $temp );
+		$before = (int) filesize( $file['path'] );
+		if ( null === $output || $output->mime !== $options->mime || ! $this->should_keep( $before, $output->bytes ) ) {
+			return null;
+		}
+		if ( 'webp' === $format && $plan['info']->has_alpha && ! $output->has_alpha ) {
+			return null;
+		}
+		if ( $animated && $output->frames !== $plan['info']->frames ) {
+			return null;
+		}
+
+		return array(
+			'file'    => $file,
+			'temp'    => $temp,
+			'bytes'   => $output->bytes,
+			'before'  => $before,
+			'width'   => $output->width,
+			'height'  => $output->height,
+			'quality' => $options->lossless ? null : $options->quality,
+			'method'  => $tool ?? $editor->engine_name(),
+		);
 	}
 
 	/**

@@ -7,6 +7,9 @@
 
 namespace PixelKeep\Core;
 
+use PixelKeep\Admin\SetupSteps;
+use PixelKeep\Storage\AttachmentState;
+
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables and atomic option updates have no WordPress API. Table names come from $wpdb and values go through prepare().
@@ -16,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Upgrader {
 
-	public const SCHEMA_VERSION = '3';
+	public const SCHEMA_VERSION = '4';
 	public const VERSION_OPTION = 'pixelkeep_schema_version';
 
 	/**
@@ -95,6 +98,44 @@ final class Upgrader {
 			update_option( Settings::OVERRIDE_OPTION, true, false );
 		}
 
+		$previous = (int) get_option( self::VERSION_OPTION, 0 );
+		if ( $previous > 0 && $previous < 4 ) {
+			self::upgrade_to_4();
+		}
+
 		update_option( self::VERSION_OPTION, self::SCHEMA_VERSION, false );
+	}
+
+	/**
+	 * Lists PNG images for conversion again, because each now gets the smaller of two WebP copies.
+	 *
+	 * Their current copies stay in use until then. Sites already in use do not need the first-run steps.
+	 *
+	 * @return void
+	 */
+	private static function upgrade_to_4(): void {
+		global $wpdb;
+
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT m.post_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_mime_type = 'image/png'",
+				AttachmentState::META_CONVERTED
+			)
+		);
+		foreach ( array_chunk( array_map( 'intval', $ids ), 500 ) as $chunk ) {
+			$placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+			$wpdb->query(
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Placeholders are generated above.
+					"DELETE FROM {$wpdb->postmeta} WHERE meta_key = %s AND post_id IN ({$placeholders})",
+					array_merge( array( AttachmentState::META_CONVERTED ), $chunk )
+				)
+			);
+			wp_cache_delete_multiple( $chunk, 'post_meta' );
+		}
+
+		if ( null !== $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}pixelkeep_items LIMIT 1" ) ) {
+			SetupSteps::finish();
+		}
 	}
 }

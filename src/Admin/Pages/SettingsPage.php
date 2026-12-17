@@ -132,7 +132,7 @@ final class SettingsPage {
 					</table>
 				</div>
 
-				<div class="pixelkeep-card">
+				<div class="pixelkeep-card" id="pixelkeep-formats">
 					<h2><?php esc_html_e( 'Modern formats', 'pixelkeep' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<?php
@@ -152,7 +152,7 @@ final class SettingsPage {
 						$this->number( 'jpeg_quality', $values, __( 'JPEG quality', 'pixelkeep' ), 30, 100 );
 						$this->checkbox( 'jpeg_lossless', $values, __( 'Lossless JPEG', 'pixelkeep' ), __( 'Only remove metadata, leaving the compressed pixels untouched.', 'pixelkeep' ) );
 						$this->number( 'webp_quality', $values, __( 'WebP quality', 'pixelkeep' ), 30, 100 );
-						$this->checkbox( 'webp_lossless', $values, __( 'Lossless WebP', 'pixelkeep' ), __( 'Applies to WebP copies and to uploaded WebP files. Lossless suits graphics; for photos it is often larger than the JPEG, and then no copy is kept.', 'pixelkeep' ) );
+						$this->checkbox( 'webp_lossless', $values, __( 'Lossless WebP', 'pixelkeep' ), __( 'Applies to WebP copies and to uploaded WebP files. Leave this off for most sites: PNG images then get whichever copy is smaller, lossy or lossless. For photos, lossless is often larger than the JPEG, and then no copy is kept.', 'pixelkeep' ) );
 						$this->number( 'avif_quality', $values, __( 'AVIF quality', 'pixelkeep' ), 20, 100 );
 						$this->smart_quality_fields( $values );
 						$this->number( 'min_savings', $values, __( 'Minimum savings (%)', 'pixelkeep' ), 0, 50, __( 'A new file is only kept if it is at least this much smaller.', 'pixelkeep' ) );

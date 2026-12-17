@@ -7,6 +7,7 @@
 
 namespace PixelKeep\Api;
 
+use PixelKeep\Admin\Format;
 use PixelKeep\Pipeline\OptimizeResult;
 use PixelKeep\Pipeline\Optimizer;
 use PixelKeep\Pipeline\Restorer;
@@ -267,20 +268,21 @@ final class ItemsController extends Controller {
 			$before  = (int) $row['bytes_before'];
 			$after   = (int) $row['bytes_after'];
 			$files[] = array(
-				'size_name'    => (string) $row['size_name'],
-				'format'       => (string) $row['format'],
-				'bytes_before' => $before,
-				'bytes_after'  => $after,
-				'before_label' => (string) size_format( $before, 1 ),
-				'after_label'  => (string) size_format( $after, 1 ),
-				'saved_pct'    => $before > 0 ? round( ( $before - $after ) / $before * 100, 1 ) : 0,
-				'width'        => (int) $row['w_after'],
-				'height'       => (int) $row['h_after'],
-				'method'       => (string) $row['method'],
-				'quality'      => null === $row['quality'] ? null : (int) $row['quality'],
-				'status'       => (string) $row['status'],
-				'error_code'   => (string) $row['error_code'],
-				'updated_at'   => (string) $row['updated_at'],
+				'size_name'     => (string) $row['size_name'],
+				'format'        => (string) $row['format'],
+				'bytes_before'  => $before,
+				'bytes_after'   => $after,
+				'before_label'  => (string) size_format( $before, 1 ),
+				'after_label'   => (string) size_format( $after, 1 ),
+				'saved_pct'     => $before > 0 ? round( ( $before - $after ) / $before * 100, 1 ) : 0,
+				'width'         => (int) $row['w_after'],
+				'height'        => (int) $row['h_after'],
+				'method'        => (string) $row['method'],
+				'quality'       => null === $row['quality'] ? null : (int) $row['quality'],
+				'quality_label' => Format::quality( $row ),
+				'status'        => (string) $row['status'],
+				'error_code'    => (string) $row['error_code'],
+				'updated_at'    => (string) $row['updated_at'],
 			);
 		}
 

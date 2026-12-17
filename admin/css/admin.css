@@ -63,6 +63,47 @@
 	margin: 0;
 }
 
+.pixelkeep-setup__head {
+	align-items: baseline;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	justify-content: space-between;
+}
+
+.pixelkeep-setup__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pixelkeep-setup__step {
+	align-items: center;
+	border-top: 1px solid var(--pf-border);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 12px 0;
+}
+
+.pixelkeep-setup__step .dashicons {
+	color: var(--pf-muted);
+}
+
+.pixelkeep-setup__step--done .dashicons {
+	color: var(--pf-accent);
+}
+
+.pixelkeep-setup__text {
+	flex: 1 1 200px;
+}
+
+.pixelkeep-setup__text p {
+	color: var(--pf-muted);
+	margin: 2px 0 0;
+}
+
 .pixelkeep-muted {
 	color: var(--pf-muted);
 }
@@ -504,4 +545,9 @@
 	.wp-list-table .column-pixelkeep_formats {
 		width: auto;
 	}
+}
+
+/* Focused by script when details open, so it needs no ring. */
+#pixelkeep-details-title:focus {
+	outline: none;
 }

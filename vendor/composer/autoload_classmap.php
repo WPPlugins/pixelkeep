@@ -22,6 +22,7 @@ return array(
     'PixelKeep\\Admin\\Pages\\SettingsPage' => $baseDir . '/src/Admin/Pages/SettingsPage.php',
     'PixelKeep\\Admin\\Pages\\ToolsPage' => $baseDir . '/src/Admin/Pages/ToolsPage.php',
     'PixelKeep\\Admin\\ProgressCard' => $baseDir . '/src/Admin/ProgressCard.php',
+    'PixelKeep\\Admin\\SetupSteps' => $baseDir . '/src/Admin/SetupSteps.php',
     'PixelKeep\\Api\\BulkController' => $baseDir . '/src/Api/BulkController.php',
     'PixelKeep\\Api\\Controller' => $baseDir . '/src/Api/Controller.php',
     'PixelKeep\\Api\\ConversionController' => $baseDir . '/src/Api/ConversionController.php',

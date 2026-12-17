@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: PixelKeep 1.2.1\n"
+"Project-Id-Version: PixelKeep 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pixelkeep\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T15:08:56+00:00\n"
+"POT-Creation-Date: 2026-12-17T11:13:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pixelkeep\n"
@@ -71,14 +71,14 @@ msgstr ""
 
 #: src/Admin/ActivityChart.php:98
 #: src/Admin/HistoryTable.php:57
-#: src/Admin/Pages/OverviewPage.php:176
+#: src/Admin/Pages/OverviewPage.php:252
 #: src/Admin/Pages/ToolsPage.php:162
-#: admin/js/admin.js:754
+#: admin/js/admin.js:767
 msgid "Date"
 msgstr ""
 
 #: src/Admin/ActivityChart.php:98
-#: src/Admin/Pages/OverviewPage.php:76
+#: src/Admin/Pages/OverviewPage.php:83
 msgid "Space saved"
 msgstr ""
 
@@ -87,6 +87,7 @@ msgstr ""
 #: src/Admin/Pages/BulkPage.php:166
 #: src/Admin/Pages/BulkPage.php:174
 #: src/Admin/Pages/ConversionPage.php:102
+#: src/Admin/Pages/OverviewPage.php:201
 msgid "Images"
 msgstr ""
 
@@ -94,89 +95,95 @@ msgstr ""
 msgid "Each image counts on the day it was last processed, in UTC."
 msgstr ""
 
-#: src/Admin/Format.php:51
+#: src/Admin/Format.php:53
+#: src/Admin/Pages/SettingsPage.php:117
+msgid "Lossless"
+msgstr ""
+
+#: src/Admin/Format.php:74
 #: src/Admin/MediaLibrary.php:68
 #: src/Admin/MediaLibrary.php:150
-#: src/Admin/Pages/OverviewPage.php:74
-#: admin/js/admin.js:702
+#: src/Admin/Pages/OverviewPage.php:81
+#: admin/js/admin.js:715
 msgid "Optimized"
 msgstr ""
 
-#: src/Admin/Format.php:52
+#: src/Admin/Format.php:75
 msgid "Already optimal"
 msgstr ""
 
-#: src/Admin/Format.php:53
-#: src/Admin/Pages/OverviewPage.php:75
+#: src/Admin/Format.php:76
+#: src/Admin/Pages/OverviewPage.php:82
 msgid "Pending"
 msgstr ""
 
-#: src/Admin/Format.php:54
+#: src/Admin/Format.php:77
 #: src/Admin/ProgressCard.php:31
 msgid "Skipped"
 msgstr ""
 
-#: src/Admin/Format.php:55
+#: src/Admin/Format.php:78
 #: src/Admin/MediaLibrary.php:152
 #: src/Admin/ProgressCard.php:32
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Format.php:56
+#: src/Admin/Format.php:79
 msgid "Restored"
 msgstr ""
 
-#: src/Admin/Format.php:57
+#: src/Admin/Format.php:80
 #: src/Admin/MediaLibrary.php:151
 #: src/Admin/Pages/BulkPage.php:155
 msgid "Not optimized"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:48
-#: src/Admin/Pages/OverviewPage.php:172
+#: src/Admin/Pages/OverviewPage.php:248
 #: src/Admin/Pages/ToolsPage.php:164
 msgid "Image"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:49
-#: admin/js/admin.js:746
+#: admin/js/admin.js:759
 msgid "Size"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:50
 #: src/Admin/Pages/BulkPage.php:166
-#: src/Admin/Pages/OverviewPage.php:241
-#: admin/js/admin.js:747
+#: src/Admin/Pages/OverviewPage.php:200
+#: src/Admin/Pages/OverviewPage.php:317
+#: admin/js/admin.js:760
 msgid "Format"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:51
-#: src/Admin/Pages/OverviewPage.php:173
-#: admin/js/admin.js:749
+#: src/Admin/Pages/OverviewPage.php:249
+#: admin/js/admin.js:762
 msgid "Before"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:52
-#: src/Admin/Pages/OverviewPage.php:174
-#: admin/js/admin.js:750
+#: src/Admin/Pages/OverviewPage.php:250
+#: admin/js/admin.js:763
 msgid "After"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:53
 #: src/Admin/MediaLibrary.php:69
-#: src/Admin/Pages/OverviewPage.php:175
-#: admin/js/admin.js:751
+#: src/Admin/Pages/OverviewPage.php:251
+#: admin/js/admin.js:764
 msgid "Saved"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:54
-#: admin/js/admin.js:752
+#: admin/js/admin.js:765
 msgid "Method"
 msgstr ""
 
 #: src/Admin/HistoryTable.php:55
 #: src/Admin/Pages/SettingsPage.php:149
-#: admin/js/admin.js:753
+#: admin/js/admin.js:766
 msgid "Quality"
 msgstr ""
 
@@ -190,37 +197,37 @@ msgid "No records match this search or filter."
 msgstr ""
 
 #: src/Admin/HistoryTable.php:91
-#: src/Admin/Pages/OverviewPage.php:164
+#: src/Admin/Pages/OverviewPage.php:240
 msgid "Nothing has been processed yet."
 msgstr ""
 
 #. translators: %d: Attachment ID.
-#: src/Admin/HistoryTable.php:140
+#: src/Admin/HistoryTable.php:141
 #, php-format
 msgid "Attachment #%d"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:157
+#: src/Admin/HistoryTable.php:158
 msgid "All statuses"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:165
+#: src/Admin/HistoryTable.php:166
 msgid "All formats"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:174
+#: src/Admin/HistoryTable.php:175
 msgid "Filter by status"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:180
+#: src/Admin/HistoryTable.php:181
 msgid "Filter by format"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:186
+#: src/Admin/HistoryTable.php:187
 msgid "Filter"
 msgstr ""
 
-#: src/Admin/HistoryTable.php:187
+#: src/Admin/HistoryTable.php:188
 msgid "Export CSV"
 msgstr ""
 
@@ -229,7 +236,7 @@ msgid "Optimization"
 msgstr ""
 
 #: src/Admin/MediaLibrary.php:67
-#: admin/js/admin.js:699
+#: admin/js/admin.js:712
 msgid "Original"
 msgstr ""
 
@@ -362,9 +369,10 @@ msgid "Last scanned %s"
 msgstr ""
 
 #: src/Admin/Pages/BulkPage.php:73
-#: src/Admin/Pages/OverviewPage.php:67
+#: src/Admin/Pages/OverviewPage.php:74
 #: src/Admin/Pages/ToolsPage.php:52
 #: src/Admin/Pages/ToolsPage.php:69
+#: src/Admin/SetupSteps.php:91
 msgid "Scan library"
 msgstr ""
 
@@ -423,7 +431,7 @@ msgstr ""
 
 #: src/Admin/Pages/BulkPage.php:128
 #: src/Admin/Pages/ConversionPage.php:105
-#: admin/js/admin.js:334
+#: admin/js/admin.js:347
 msgid "Measuring a sample…"
 msgstr ""
 
@@ -450,18 +458,16 @@ msgid "Not now"
 msgstr ""
 
 #: src/Admin/Pages/ConversionPage.php:67
-#: src/Admin/Pages/OverviewPage.php:73
+#: src/Admin/Pages/OverviewPage.php:80
 #: src/Health/SiteHealth.php:169
 msgid "Images in library"
 msgstr ""
 
 #: src/Admin/Pages/ConversionPage.php:68
-#: src/Admin/Pages/OverviewPage.php:78
 msgid "With WebP"
 msgstr ""
 
 #: src/Admin/Pages/ConversionPage.php:69
-#: src/Admin/Pages/OverviewPage.php:79
 msgid "With AVIF"
 msgstr ""
 
@@ -585,25 +591,31 @@ msgstr ""
 msgid "Every site uses these settings unless its own Settings page says otherwise."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:59
+#: src/Admin/Pages/OverviewPage.php:64
 msgid "PixelKeep Overview"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:64
-#: src/Admin/Pages/OverviewPage.php:151
+#: src/Admin/Pages/OverviewPage.php:71
+#: src/Admin/Pages/OverviewPage.php:173
 msgid "Not scanned yet"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:65
+#: src/Admin/Pages/OverviewPage.php:72
 msgid "Scan the Media Library to see what can be optimized. Scanning only counts images and changes nothing."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:77
+#: src/Admin/Pages/OverviewPage.php:84
 msgid "Average saved"
 msgstr ""
 
+#. translators: %s: WebP or AVIF.
+#: src/Admin/Pages/OverviewPage.php:89
+#, php-format
+msgid "Smaller with %s"
+msgstr ""
+
 #. translators: %s: Number of pending images.
-#: src/Admin/Pages/OverviewPage.php:90
+#: src/Admin/Pages/OverviewPage.php:105
 #, php-format
 msgid "Optimize %s pending image"
 msgid_plural "Optimize %s pending images"
@@ -611,105 +623,129 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of restored images.
-#: src/Admin/Pages/OverviewPage.php:106
+#: src/Admin/Pages/OverviewPage.php:121
 #, php-format
 msgid "Review %s restored image"
 msgid_plural "Review %s restored images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Pages/OverviewPage.php:116
+#: src/Admin/Pages/OverviewPage.php:132
+msgid "WebP and AVIF copies"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:138
 msgid "Space saved, last 30 days"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:122
+#: src/Admin/Pages/OverviewPage.php:144
 msgid "Recently processed"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:127
+#: src/Admin/Pages/OverviewPage.php:149
 #: src/Admin/Pages/SettingsPage.php:496
 msgid "Image engine"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:131
+#: src/Admin/Pages/OverviewPage.php:153
 msgid "Compatibility checklist"
 msgstr ""
 
+#: src/Admin/Pages/OverviewPage.php:202
+msgid "Originals"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:203
+msgid "Copies"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:204
+msgid "Smaller by"
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:224
+msgid "Delivery is off, so visitors still download the originals. Copies are extra files, so they do not count as space saved."
+msgstr ""
+
+#: src/Admin/Pages/OverviewPage.php:225
+msgid "Browsers that support a format can download its copy instead of the original. Copies are extra files, so they do not count as space saved."
+msgstr ""
+
 #. translators: %s: Engine name.
-#: src/Admin/Pages/OverviewPage.php:228
+#: src/Admin/Pages/OverviewPage.php:304
 #, php-format
 msgid "Active engine: %s"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:234
+#: src/Admin/Pages/OverviewPage.php:310
 msgid "No engine is available. Images will not be changed."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:250
-#: src/Admin/Pages/OverviewPage.php:251
+#: src/Admin/Pages/OverviewPage.php:326
+#: src/Admin/Pages/OverviewPage.php:327
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:250
-#: src/Admin/Pages/OverviewPage.php:251
+#: src/Admin/Pages/OverviewPage.php:326
+#: src/Admin/Pages/OverviewPage.php:327
 msgid "No"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:274
+#: src/Admin/Pages/OverviewPage.php:350
 msgid "An image engine passed its encoding test."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:274
+#: src/Admin/Pages/OverviewPage.php:350
 msgid "No image engine passed its encoding test."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:278
+#: src/Admin/Pages/OverviewPage.php:354
 msgid "The uploads folder is writable."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:278
+#: src/Admin/Pages/OverviewPage.php:354
 msgid "The uploads folder is not writable."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:282
+#: src/Admin/Pages/OverviewPage.php:358
 msgid "Backups can be opened from the web. See the notice above."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:282
+#: src/Admin/Pages/OverviewPage.php:358
 msgid "Backups are blocked from the web."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:286
+#: src/Admin/Pages/OverviewPage.php:362
 msgid "WP-Cron is off. Background work needs a system cron calling wp-cron.php."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:286
+#: src/Admin/Pages/OverviewPage.php:362
 msgid "WP-Cron is on, so background work can resume by itself."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:290
+#: src/Admin/Pages/OverviewPage.php:366
 msgid "The PHP exif extension is available."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:290
+#: src/Admin/Pages/OverviewPage.php:366
 msgid "The PHP exif extension is missing, so WordPress cannot rotate photos at upload."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:294
+#: src/Admin/Pages/OverviewPage.php:370
 msgid "PHP has no memory limit."
 msgstr ""
 
 #. translators: %d: Megapixels.
-#: src/Admin/Pages/OverviewPage.php:296
+#: src/Admin/Pages/OverviewPage.php:372
 #, php-format
 msgid "PHP memory allows images up to about %d megapixels."
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:308
+#: src/Admin/Pages/OverviewPage.php:384
 msgid "Passed:"
 msgstr ""
 
-#: src/Admin/Pages/OverviewPage.php:308
+#: src/Admin/Pages/OverviewPage.php:384
 msgid "Needs attention:"
 msgstr ""
 
@@ -728,10 +764,6 @@ msgstr ""
 #: src/Admin/Pages/SettingsPage.php:113
 #: src/Admin/Pages/SettingsPage.php:115
 msgid "Compression preset"
-msgstr ""
-
-#: src/Admin/Pages/SettingsPage.php:117
-msgid "Lossless"
 msgstr ""
 
 #: src/Admin/Pages/SettingsPage.php:117
@@ -803,7 +835,7 @@ msgid "Lossless WebP"
 msgstr ""
 
 #: src/Admin/Pages/SettingsPage.php:155
-msgid "Applies to WebP copies and to uploaded WebP files. Lossless suits graphics; for photos it is often larger than the JPEG, and then no copy is kept."
+msgid "Applies to WebP copies and to uploaded WebP files. Leave this off for most sites: PNG images then get whichever copy is smaller, lossy or lossless. For photos, lossless is often larger than the JPEG, and then no copy is kept."
 msgstr ""
 
 #: src/Admin/Pages/SettingsPage.php:156
@@ -1188,6 +1220,7 @@ msgid "Progress"
 msgstr ""
 
 #: src/Admin/ProgressCard.php:30
+#: src/Admin/SetupSteps.php:128
 msgid "Done"
 msgstr ""
 
@@ -1209,6 +1242,54 @@ msgstr ""
 
 #: src/Admin/ProgressCard.php:41
 msgid "You can close this page. The work continues in the background and progress is kept."
+msgstr ""
+
+#: src/Admin/SetupSteps.php:79
+msgid "Turn on WebP copies"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:80
+msgid "Most photos get smaller as WebP. Browsers that cannot show it still get your original."
+msgstr ""
+
+#: src/Admin/SetupSteps.php:82
+msgid "Open Settings"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:88
+msgid "Scan the Media Library"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:89
+msgid "Counts the images that can be optimized. Scanning changes nothing."
+msgstr ""
+
+#: src/Admin/SetupSteps.php:96
+msgid "Optimize your existing images"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:98
+msgid "Your images are optimized. Their WebP or AVIF copies still need to be created."
+msgstr ""
+
+#: src/Admin/SetupSteps.php:99
+msgid "Runs in the background, so you can close the page."
+msgstr ""
+
+#: src/Admin/SetupSteps.php:101
+msgid "Open Format Conversion"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:101
+msgid "Open Bulk Optimization"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:118
+msgid "Get started"
+msgstr ""
+
+#: src/Admin/SetupSteps.php:119
+msgid "Hide these steps"
 msgstr ""
 
 #: src/Api/ConversionController.php:109
@@ -1233,7 +1314,7 @@ msgstr ""
 msgid "no content type"
 msgstr ""
 
-#: src/Api/ItemsController.php:205
+#: src/Api/ItemsController.php:206
 msgid "Choose at least one image to restore."
 msgstr ""
 
@@ -1489,25 +1570,25 @@ msgid "%1$d h %2$d min"
 msgstr ""
 
 #. translators: 1: Images processed, 2: Total images.
-#: admin/js/admin.js:139
+#: admin/js/admin.js:152
 #, js-format
 msgid "Processing: %1$d of %2$d images"
 msgstr ""
 
 #. translators: 1: Images processed, 2: Total images.
-#: admin/js/admin.js:146
+#: admin/js/admin.js:159
 #, js-format
 msgid "Paused at %1$d of %2$d images"
 msgstr ""
 
 #. translators: 1: Images processed, 2: Total images.
-#: admin/js/admin.js:153
+#: admin/js/admin.js:166
 #, js-format
 msgid "Cancelled at %1$d of %2$d images"
 msgstr ""
 
 #. translators: %d: Images processed.
-#: admin/js/admin.js:160
+#: admin/js/admin.js:173
 #, js-format
 msgid "Finished. %d image processed."
 msgid_plural "Finished. %d images processed."
@@ -1515,13 +1596,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: File name.
-#: admin/js/admin.js:198
+#: admin/js/admin.js:211
 #, js-format
 msgid "Current file: %s"
 msgstr ""
 
 #. translators: %d: Number of images.
-#: admin/js/admin.js:223
+#: admin/js/admin.js:236
 #, js-format
 msgid "%d image failed."
 msgid_plural "%d images failed."
@@ -1529,39 +1610,39 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of images.
-#: admin/js/admin.js:241
+#: admin/js/admin.js:254
 #, js-format
 msgid "%d image was restored and stays as it is until you optimize it again."
 msgid_plural "%d images were restored and stay as they are until you optimize them again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/admin.js:301
+#: admin/js/admin.js:314
 msgid "Restore every original? Optimized files will be replaced by their backups."
 msgstr ""
 
-#: admin/js/admin.js:312
+#: admin/js/admin.js:325
 msgid "Restore queued. It runs in the background."
 msgstr ""
 
 #. translators: 1: Estimated size, 2: Number of sampled images.
-#: admin/js/admin.js:342
+#: admin/js/admin.js:355
 #, js-format
 msgid "About %1$s, based on a sample of %2$d image"
 msgid_plural "About %1$s, based on a sample of %2$d images"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/admin.js:352
+#: admin/js/admin.js:365
 msgid "Could not measure a sample."
 msgstr ""
 
-#: admin/js/admin.js:384
+#: admin/js/admin.js:397
 msgid "Testing…"
 msgstr ""
 
 #. translators: %d: Number of images.
-#: admin/js/admin.js:476
+#: admin/js/admin.js:489
 #, js-format
 msgid "Rebuilt %d image so far…"
 msgid_plural "Rebuilt %d images so far…"
@@ -1569,80 +1650,80 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of images.
-#: admin/js/admin.js:483
+#: admin/js/admin.js:496
 #, js-format
 msgid "Done. Rebuilt records for %d image."
 msgid_plural "Done. Rebuilt records for %d images."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/admin.js:509
+#: admin/js/admin.js:522
 msgid "Checking…"
 msgstr ""
 
 #. translators: 1: Backups checked, 2: Problems found.
-#: admin/js/admin.js:522
+#: admin/js/admin.js:535
 #, js-format
 msgid "Checked %1$d backups. Problems found: %2$d."
 msgstr ""
 
 #. translators: %d: Number of files.
-#: admin/js/admin.js:556
+#: admin/js/admin.js:569
 #, js-format
 msgid "%d orphaned backup found."
 msgid_plural "%d orphaned backups found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/admin.js:565
+#: admin/js/admin.js:578
 msgid "Delete these backups"
 msgstr ""
 
-#: admin/js/admin.js:568
+#: admin/js/admin.js:581
 msgid "Delete these backup files for good? Images in the Media Library are not affected."
 msgstr ""
 
 #. translators: %d: Number of files.
-#: admin/js/admin.js:576
+#: admin/js/admin.js:589
 #, js-format
 msgid "Deleted %d backup."
 msgid_plural "Deleted %d backups."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/js/admin.js:689
+#: admin/js/admin.js:702
 msgid "Optimized image"
 msgstr ""
 
-#: admin/js/admin.js:691
+#: admin/js/admin.js:704
 msgid "Original image"
 msgstr ""
 
-#: admin/js/admin.js:711
+#: admin/js/admin.js:724
 msgid "Compare original and optimized"
 msgstr ""
 
-#: admin/js/admin.js:748
+#: admin/js/admin.js:761
 msgid "Dimensions"
 msgstr ""
 
-#: admin/js/admin.js:786
+#: admin/js/admin.js:799
 msgid "Loading…"
 msgstr ""
 
-#: admin/js/admin.js:807
+#: admin/js/admin.js:821
 msgid "This image has not been processed yet."
 msgstr ""
 
-#: admin/js/admin.js:812
-#: admin/js/admin.js:821
+#: admin/js/admin.js:826
+#: admin/js/admin.js:836
 msgid "Close"
 msgstr ""
 
-#: admin/js/admin.js:839
+#: admin/js/admin.js:854
 msgid "Restore the original of this image?"
 msgstr ""
 
-#: admin/js/admin.js:849
+#: admin/js/admin.js:864
 msgid "Working…"
 msgstr ""
